@@ -1,0 +1,24 @@
+===== STUDENT PERFORMANCE REPORT =====
+
+Total Students  : 10
+Passed Students : 7
+Highest Mark    : 95
+Average Mark    : 67.60
+
+======================================
+
+STUDENT SEARCH
+Student Found: Rahul
+Student Not Found
+
+STUDENT GRADE REPORT
+Arun - 85 - Grade: A
+Priya - 92 - Grade: A+
+Kumar - 45 - Grade: F
+Divya - 76 - Grade: B
+Rahul - 35 - Grade: F
+Sneha - 68 - Grade: C
+Vijay - 50 - Grade: D
+Meena - 88 - Grade: A
+Karthik - 42 - Grade: F
+Anitha - 95 - Grade: A+
