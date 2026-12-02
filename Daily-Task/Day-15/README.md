@@ -107,3 +107,29 @@ All date and time operations use the Java Date and Time API.
 ## Conclusion
 
 This project demonstrates how Optional helps avoid null related errors and how the Java Date and Time API simplifies subscription expiry calculations, grace periods, date formatting, duration calculations, and time zone conversions.
+
+# Output
+
+SUBSCRIPTION CALCULATOR
+Optional of: Arun
+Optional empty: true
+Customer name using map: ARUN
+Expiry using flatMap: 2027-01-01
+orElse: Guest
+orElseGet: Default Customer
+SUBSCRIPTION DETAILS
+ID: 101
+Customer: Arun
+Start Date: 2026-12-01
+Expiry Date: 2027-01-01
+Today's Date: 2026-12-02
+Days Remaining: 30
+Grace Period End Date: 2027-01-08
+Status: Active
+Subscription Period: 1 months and 0 days
+Appointment: 15-12-2026 10:30
+Duration: 2 hours and 30 minutes
+IST: 2026-12-02T10:00+05:30[Asia/Kolkata]
+UTC: 2026-12-02T04:30Z[UTC]
+Custom Exception: Subscription not found for ID: 999
+PROGRAM COMPLETED
