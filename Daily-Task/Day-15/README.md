@@ -109,7 +109,6 @@ All date and time operations use the Java Date and Time API.
 This project demonstrates how Optional helps avoid null related errors and how the Java Date and Time API simplifies subscription expiry calculations, grace periods, date formatting, duration calculations, and time zone conversions.
 
 # Output
-
 SUBSCRIPTION CALCULATOR
 Optional of: Arun
 Optional empty: true
