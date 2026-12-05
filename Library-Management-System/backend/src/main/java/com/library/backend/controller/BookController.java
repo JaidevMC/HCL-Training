@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
 
 
 import java.util.List;
@@ -23,6 +24,7 @@ public class BookController {
     private final BookRepository bookRepository;
 
     public BookController(BookRepository bookRepository) {
+
         this.bookRepository = bookRepository;
     }
 
@@ -41,5 +43,20 @@ public class BookController {
     @DeleteMapping("/{id}")
     public void deleteBook(@PathVariable Long id) {
         bookRepository.deleteById(id);
+    }
+    // Update an existing book
+    @PutMapping("/{id}")
+    public Book updateBook(@PathVariable Long id, @RequestBody Book updatedBook) {
+
+        Book existingBook = bookRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Book not found"));
+
+        existingBook.setTitle(updatedBook.getTitle());
+        existingBook.setAuthor(updatedBook.getAuthor());
+        existingBook.setCategory(updatedBook.getCategory());
+        existingBook.setIsbn(updatedBook.getIsbn());
+        existingBook.setQuantity(updatedBook.getQuantity());
+
+        return bookRepository.save(existingBook);
     }
 }
