@@ -1,6 +1,10 @@
-
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import Sidebar from "./components/layout/Sidebar";
+import Topbar from "./components/layout/Topbar";
+import StatsCards from "./components/dashboard/StatsCards";
+import BookCatalogue from "./components/books/BookCatalogue";
+import BookFormModal from "./components/books/BookFormModal";
 
 const API_URL = "http://localhost:8080/api/books";
 
@@ -15,6 +19,7 @@ const emptyForm = {
 function App() {
   const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
+  const [editingBookId, setEditingBookId] = useState(null);
   const [category, setCategory] = useState("All");
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(emptyForm);
@@ -88,9 +93,23 @@ function App() {
       [event.target.name]: event.target.value,
     });
   }
+  // Handle editing a book
+    function handleEdit(book) {
+        setEditingBookId(book.id);
 
-  // Add book to MySQL
-  async function addBook(event) {
+        setForm({
+            title: book.title,
+            author: book.author,
+            category: book.category,
+            isbn: book.isbn,
+            quantity: String(book.quantity),
+        });
+
+        setShowForm(true);
+    }
+
+  // Save book to MySQL
+  async function saveBook(event) {
     event.preventDefault();
 
     const quantity = Number(form.quantity);
@@ -117,28 +136,47 @@ function App() {
     setSaving(true);
 
     try {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(newBook),
-      });
+    const isEditing = editingBookId !== null;
 
-      if (!response.ok) {
+    const response = await fetch(
+        isEditing ? `${API_URL}/${editingBookId}` : API_URL,
+        {
+            method: isEditing ? "PUT" : "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(newBook),
+        }
+    );
+
+    if (!response.ok) {
         throw new Error("Failed to save book");
-      }
+    }
 
-      const savedBook = await response.json();
+    const savedBook = await response.json();
 
-      setBooks((previousBooks) => [
-        savedBook,
-        ...previousBooks,
-      ]);
+    if (isEditing) {
+        setBooks((previousBooks) =>
+            previousBooks.map((book) =>
+                book.id === editingBookId ? savedBook : book
+            )
+        );
+    } else {
+        setBooks((previousBooks) => [
+            savedBook,
+            ...previousBooks,
+        ]);
+    }
 
-      setForm(emptyForm);
-      setShowForm(false);
-      setMessage("Book saved successfully!");
+    setEditingBookId(null);
+    setForm(emptyForm);
+    setShowForm(false);
+
+    setMessage(
+        isEditing
+            ? "Book updated successfully!"
+            : "Book saved successfully!"
+    );
     } catch (error) {
       console.error(error);
       setMessage("Unable to save book.");
@@ -178,79 +216,11 @@ function App() {
   return (
     <div className="app">
       {/* Sidebar */}
-      <aside className="sidebar">
-        <div className="brand">
-          <div className="brand-logo">B</div>
-          <div>
-            <h2>BookNest</h2>
-            <p>Library Management</p>
-          </div>
-        </div>
-
-        <p className="nav-heading">MENU</p>
-
-        <button className="nav-link active" type="button">
-          <span>▦</span> Dashboard
-        </button>
-
-        <button
-          className="nav-link"
-          type="button"
-          onClick={() =>
-            document
-              .getElementById("catalogue")
-              ?.scrollIntoView({ behavior: "smooth" })
-          }
-        >
-          <span>▤</span> Book Catalogue
-        </button>
-
-        <button
-          className="nav-link"
-          type="button"
-          onClick={() =>
-            setMessage("Member management will be added later.")
-          }
-        >
-          <span>♙</span> Members
-        </button>
-
-        <button
-          className="nav-link"
-          type="button"
-          onClick={() =>
-            setMessage("Borrowing and returns will be added later.")
-          }
-        >
-          <span>↔</span> Borrow & Return
-        </button>
-
-        <div className="sidebar-bottom">
-          <div className="help-card">
-            <h3>Your library, organized</h3>
-            <p>
-              Manage your collection from one simple dashboard.
-            </p>
-          </div>
-
-          <div className="profile">
-            <div className="avatar">A</div>
-            <div>
-              <strong>Library Admin</strong>
-              <p>Administrator</p>
-            </div>
-          </div>
-        </div>
-      </aside>
+      <Sidebar setMessage={setMessage} />
 
       {/* Main Content */}
       <main className="main-content">
-        <header className="topbar">
-          <span>Workspace / Dashboard</span>
-          <span className="admin-label">
-            Spring Boot + MySQL
-          </span>
-        </header>
+        <Topbar />
 
         <section className="page-heading">
           <div>
@@ -265,8 +235,10 @@ function App() {
             className="primary-button"
             type="button"
             onClick={() => {
-              setShowForm(true);
-              setMessage("");
+            setEditingBookId(null);
+            setForm(emptyForm);
+            setShowForm(true);
+            setMessage("");
             }}
           >
             + Add Book
@@ -288,176 +260,26 @@ function App() {
         )}
 
         {/* Statistics */}
-        <section className="stats-grid">
-          <div className="stat-card">
-            <span>Total Book Titles</span>
-            <h2>{books.length}</h2>
-            <p>Books in catalogue</p>
-          </div>
-
-          <div className="stat-card">
-            <span>Available Titles</span>
-            <h2>{availableTitles}</h2>
-            <p>Ready to borrow</p>
-          </div>
-
-          <div className="stat-card">
-            <span>Out of Stock</span>
-            <h2>{outOfStock}</h2>
-            <p>Currently unavailable</p>
-          </div>
-
-          <div className="stat-card">
-            <span>Available Copies</span>
-            <h2>{totalCopies}</h2>
-            <p>Total copies in stock</p>
-          </div>
-        </section>
+        <StatsCards 
+        books={books}
+        availableTitles={availableTitles}
+        outOfStock={outOfStock}
+        totalCopies={totalCopies}
+        />
 
         {/* Book Catalogue */}
-        <section className="catalogue" id="catalogue">
-          <div className="catalogue-heading">
-            <div>
-              <h2>Book Catalogue</h2>
-              <p>Search and manage your books.</p>
-            </div>
-
-            <span className="book-count">
-              {filteredBooks.length} books
-            </span>
-          </div>
-
-          <div className="toolbar">
-            <input
-              className="search-input"
-              type="search"
-              placeholder="Search title, author or ISBN..."
-              value={search}
-              onChange={(event) =>
-                setSearch(event.target.value)
-              }
-              aria-label="Search books"
-            />
-
-            <select
-              value={category}
-              onChange={(event) =>
-                setCategory(event.target.value)
-              }
-              aria-label="Filter category"
-            >
-              {categories.map((item) => (
-                <option key={item} value={item}>
-                  {item === "All"
-                    ? "All Categories"
-                    : item}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th>BOOK DETAILS</th>
-                  <th>CATEGORY</th>
-                  <th>ISBN</th>
-                  <th>QUANTITY</th>
-                  <th>STATUS</th>
-                  <th>ACTION</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {loading ? (
-                  <tr>
-                    <td
-                      colSpan="6"
-                      className="empty-state"
-                    >
-                      Loading books...
-                    </td>
-                  </tr>
-                ) : (
-                  <>
-                    {filteredBooks.map((book) => (
-                      <tr key={book.id}>
-                        <td>
-                          <div className="book-details">
-                            <div className="book-icon">
-                              ▤
-                            </div>
-                            <div>
-                              <strong>
-                                {book.title}
-                              </strong>
-                              <span>
-                                {book.author}
-                              </span>
-                            </div>
-                          </div>
-                        </td>
-
-                        <td>{book.category}</td>
-
-                        <td className="isbn">
-                          {book.isbn}
-                        </td>
-
-                        <td>{book.quantity}</td>
-
-                        <td>
-                          <span
-                            className={
-                              book.quantity > 0
-                                ? "status available"
-                                : "status unavailable"
-                            }
-                          >
-                            {book.quantity > 0
-                              ? "Available"
-                              : "Out of stock"}
-                          </span>
-                        </td>
-
-                        <td>
-                          <button
-                            className="delete-button"
-                            type="button"
-                            onClick={() =>
-                              deleteBook(book.id)
-                            }
-                            aria-label={`Delete ${book.title}`}
-                          >
-                            Delete
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-
-                    {filteredBooks.length === 0 && (
-                      <tr>
-                        <td
-                          colSpan="6"
-                          className="empty-state"
-                        >
-                          No books found.
-                        </td>
-                      </tr>
-                    )}
-                  </>
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="catalogue-footer">
-            Showing {filteredBooks.length} of{" "}
-            {books.length} books
-            <span>Connected to MySQL</span>
-          </div>
-        </section>
+        <BookCatalogue
+            filteredBooks={filteredBooks}
+            categories={categories}
+            search={search}
+            setSearch={setSearch}
+            category={category}
+            setCategory={setCategory}
+            loading={loading}
+            deleteBook={deleteBook}
+            handleEdit={handleEdit}
+            books={books}
+        />  
 
         <footer className="footer">
           Library Management System
@@ -466,124 +288,16 @@ function App() {
       </main>
 
       {/* Add Book Modal */}
-      {showForm && (
-        <div className="modal-backdrop">
-          <section
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="form-title"
-          >
-            <div className="modal-heading">
-              <div>
-                <h2 id="form-title">
-                  Add New Book
-                </h2>
-                <p>
-                  Enter the details of the book.
-                </p>
-              </div>
+      <BookFormModal
+        showForm={showForm}
+        setShowForm={setShowForm}
+        editingBookId={editingBookId}
+        form={form}
+        handleChange={handleChange}
+        saveBook={saveBook}
+        saving={saving}
+      />
 
-              <button
-                className="close-button"
-                type="button"
-                onClick={() =>
-                  setShowForm(false)
-                }
-                aria-label="Close form"
-              >
-                ×
-              </button>
-            </div>
-
-            <form onSubmit={addBook}>
-              <label>
-                Book Title
-                <input
-                  name="title"
-                  value={form.title}
-                  onChange={handleChange}
-                  placeholder="Enter book title"
-                  required
-                />
-              </label>
-
-              <label>
-                Author
-                <input
-                  name="author"
-                  value={form.author}
-                  onChange={handleChange}
-                  placeholder="Enter author name"
-                  required
-                />
-              </label>
-
-              <label>
-                Category
-                <select
-                  name="category"
-                  value={form.category}
-                  onChange={handleChange}
-                >
-                  <option>Programming</option>
-                  <option>Computer Science</option>
-                  <option>Fiction</option>
-                  <option>Personal Development</option>
-                  <option>Education</option>
-                  <option>Other</option>
-                </select>
-              </label>
-
-              <label>
-                ISBN
-                <input
-                  name="isbn"
-                  value={form.isbn}
-                  onChange={handleChange}
-                  placeholder="Enter ISBN"
-                  required
-                />
-              </label>
-
-              <label>
-                Available Copies
-                <input
-                  name="quantity"
-                  type="number"
-                  min="0"
-                  step="1"
-                  value={form.quantity}
-                  onChange={handleChange}
-                  required
-                />
-              </label>
-
-              <div className="modal-actions">
-                <button
-                  className="secondary-button"
-                  type="button"
-                  onClick={() =>
-                    setShowForm(false)
-                  }
-                >
-                  Cancel
-                </button>
-
-                <button
-                  className="primary-button"
-                  type="submit"
-                  disabled={saving}
-                >
-                  {saving
-                    ? "Saving..."
-                    : "Save Book"}
-                </button>
-              </div>
-            </form>
-          </section>
-        </div>
-      )}
     </div>
   );
 }
