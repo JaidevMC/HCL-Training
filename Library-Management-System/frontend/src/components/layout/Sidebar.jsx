@@ -1,4 +1,4 @@
-function Sidebar({ setMessage }) {
+function Sidebar({ activePage, setActivePage }) {
     return (
         <aside className="sidebar">
             <div className="brand">
@@ -11,38 +11,34 @@ function Sidebar({ setMessage }) {
 
             <p className="nav-heading">MENU</p>
 
-            <button className="nav-link active" type="button">
+            <button
+                className={`nav-link ${activePage === "Dashboard" ? "active" : ""}`}
+                type="button"
+                onClick={() => setActivePage("Dashboard")}
+            >
                 <span>▦</span> Dashboard
             </button>
 
             <button
-                className="nav-link"
+                className={`nav-link ${activePage === "Books" ? "active" : ""}`}
                 type="button"
-                onClick={() =>
-                    document
-                        .getElementById("catalogue")
-                        ?.scrollIntoView({ behavior: "smooth" })
-                }
+                onClick={() => setActivePage("Books")}
             >
                 <span>▤</span> Book Catalogue
             </button>
 
             <button
-                className="nav-link"
+                className={`nav-link ${activePage === "Members" ? "active" : ""}`}
                 type="button"
-                onClick={() =>
-                    setMessage("Member management will be added later.")
-                }
+                onClick={() => setActivePage("Members")}
             >
                 <span>♙</span> Members
             </button>
 
             <button
-                className="nav-link"
+                className={`nav-link ${activePage === "Borrow" ? "active" : ""}`}
                 type="button"
-                onClick={() =>
-                    setMessage("Borrowing and returns will be added later.")
-                }
+                onClick={() => setActivePage("Borrow")}
             >
                 <span>↔</span> Borrow & Return
             </button>

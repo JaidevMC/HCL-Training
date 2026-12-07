@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import {useMemo, useState } from "react";
 import "./App.css";
 import Sidebar from "./components/layout/Sidebar";
 import Topbar from "./components/layout/Topbar";
 import StatsCards from "./components/dashboard/StatsCards";
 import BookCatalogue from "./components/books/BookCatalogue";
 import BookFormModal from "./components/books/BookFormModal";
-
-const API_URL = "http://localhost:8080/api/books";
+import useBooks from "./hooks/useBooks";
+import Members from "./components/members/Members";
 
 const emptyForm = {
   title: "",
@@ -17,38 +17,21 @@ const emptyForm = {
 };
 
 function App() {
-  const [books, setBooks] = useState([]);
   const [search, setSearch] = useState("");
+  const [activePage, setActivePage] = useState("Dashboard");
   const [editingBookId, setEditingBookId] = useState(null);
   const [category, setCategory] = useState("All");
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(emptyForm);
   const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
+  const {
+    books,
+    loading,
+    saving,
+    saveBook: saveBookAPI,
+    removeBook
+} = useBooks(setMessage);
 
-  // Fetch books from Spring Boot
-  useEffect(() => {
-    async function fetchBooks() {
-      try {
-        const response = await fetch(API_URL);
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch books");
-        }
-
-        const data = await response.json();
-        setBooks(data);
-      } catch (error) {
-        console.error(error);
-        setMessage("Unable to load books from backend.");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchBooks();
-  }, []);
 
   // Search and filter
   const filteredBooks = useMemo(() => {
@@ -109,183 +92,202 @@ function App() {
     }
 
   // Save book to MySQL
-  async function saveBook(event) {
+   
+async function saveBook(event) {
     event.preventDefault();
-
     const quantity = Number(form.quantity);
-
     if (
-      !form.title.trim() ||
-      !form.author.trim() ||
-      !form.isbn.trim() ||
-      !Number.isInteger(quantity) ||
-      quantity < 0
+        !form.title.trim() ||
+        !form.author.trim() ||
+        !form.isbn.trim() ||
+        !Number.isInteger(quantity) ||
+        quantity < 0
     ) {
-      setMessage("Please enter valid book details.");
-      return;
+        setMessage("Please enter valid book details.");
+        return;
     }
 
     const newBook = {
-      title: form.title.trim(),
-      author: form.author.trim(),
-      category: form.category,
-      isbn: form.isbn.trim(),
-      quantity,
+        title: form.title.trim(),
+        author: form.author.trim(),
+        category: form.category,
+        isbn: form.isbn.trim(),
+        quantity,
     };
 
-    setSaving(true);
-
-    try {
     const isEditing = editingBookId !== null;
 
-    const response = await fetch(
-        isEditing ? `${API_URL}/${editingBookId}` : API_URL,
-        {
-            method: isEditing ? "PUT" : "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(newBook),
-        }
-    );
+    try {
+        await saveBookAPI(newBook, editingBookId);
 
-    if (!response.ok) {
-        throw new Error("Failed to save book");
-    }
+        setEditingBookId(null);
+        setForm(emptyForm);
+        setShowForm(false);
 
-    const savedBook = await response.json();
-
-    if (isEditing) {
-        setBooks((previousBooks) =>
-            previousBooks.map((book) =>
-                book.id === editingBookId ? savedBook : book
-            )
+        setMessage(
+            isEditing
+                ? "Book updated successfully!"
+                : "Book saved successfully!"
         );
-    } else {
-        setBooks((previousBooks) => [
-            savedBook,
-            ...previousBooks,
-        ]);
-    }
-
-    setEditingBookId(null);
-    setForm(emptyForm);
-    setShowForm(false);
-
-    setMessage(
-        isEditing
-            ? "Book updated successfully!"
-            : "Book saved successfully!"
-    );
     } catch (error) {
-      console.error(error);
-      setMessage("Unable to save book.");
-    } finally {
-      setSaving(false);
+        console.error(error);
+        setMessage("Unable to save book.");
     }
-  }
+}
 
   // Delete book from MySQL
   async function deleteBook(id) {
     const confirmed = window.confirm(
-      "Are you sure you want to delete this book?"
+        "Are you sure you want to delete this book?"
     );
 
     if (!confirmed) return;
 
     try {
-      const response = await fetch(`${API_URL}/${id}`, {
-        method: "DELETE",
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to delete book");
-      }
-
-      setBooks((previousBooks) =>
-        previousBooks.filter((book) => book.id !== id)
-      );
-
-      setMessage("Book deleted successfully!");
+        await removeBook(id);
+        setMessage("Book deleted successfully!");
     } catch (error) {
-      console.error(error);
-      setMessage("Unable to delete book.");
+        console.error(error);
+        setMessage("Unable to delete book.");
     }
-  }
+}
 
   return (
     <div className="app">
       {/* Sidebar */}
-      <Sidebar setMessage={setMessage} />
+      <Sidebar
+        activePage={activePage}
+        setActivePage={setActivePage}
+      />
 
-      {/* Main Content */}
-      <main className="main-content">
-        <Topbar />
+      
+{/* Main Content */}
+<main className="main-content">
+  <Topbar />
 
-        <section className="page-heading">
-          <div>
-            <p className="eyebrow">LIBRARY OVERVIEW</p>
-            <h1>Welcome back, Admin!</h1>
-            <p className="subtitle">
-              Here's what's happening in your library today.
-            </p>
-          </div>
+  {/* Messages */}
+  {message && (
+    <div className="notice" role="status">
+      {message}
+      <button
+        type="button"
+        onClick={() => setMessage("")}
+        aria-label="Close message"
+      >
+        ×
+      </button>
+    </div>
+  )}
 
-          <button
-            className="primary-button"
-            type="button"
-            onClick={() => {
+  {/* Dashboard Page */}
+  {activePage === "Dashboard" && (
+    <>
+      <section className="page-heading">
+        <div>
+          <p className="eyebrow">LIBRARY OVERVIEW</p>
+          <h1>Welcome back, Admin!</h1>
+          <p className="subtitle">
+            Here's what's happening in your library today.
+          </p>
+        </div>
+
+        <button
+          className="primary-button"
+          type="button"
+          onClick={() => {
+            setActivePage("Books");
             setEditingBookId(null);
             setForm(emptyForm);
             setShowForm(true);
             setMessage("");
-            }}
-          >
-            + Add Book
-          </button>
-        </section>
+          }}
+        >
+          + Add Book
+        </button>
+      </section>
 
-        {/* Messages */}
-        {message && (
-          <div className="notice" role="status">
-            {message}
-            <button
-              type="button"
-              onClick={() => setMessage("")}
-              aria-label="Close message"
-            >
-              ×
-            </button>
-          </div>
-        )}
-
-        {/* Statistics */}
-        <StatsCards 
+      <StatsCards
         books={books}
         availableTitles={availableTitles}
         outOfStock={outOfStock}
         totalCopies={totalCopies}
-        />
+      />
+      <BookCatalogue
+        filteredBooks={filteredBooks}
+        categories={categories}
+        search={search}
+        setSearch={setSearch}
+        category={category}
+        setCategory={setCategory}
+        loading={loading}
+        deleteBook={deleteBook}
+        handleEdit={handleEdit}
+        books={books}
+      />
+    </>
+  )}
 
-        {/* Book Catalogue */}
-        <BookCatalogue
-            filteredBooks={filteredBooks}
-            categories={categories}
-            search={search}
-            setSearch={setSearch}
-            category={category}
-            setCategory={setCategory}
-            loading={loading}
-            deleteBook={deleteBook}
-            handleEdit={handleEdit}
-            books={books}
-        />  
+  {/* Book Catalogue Page */}
+  {activePage === "Books" && (
+    <>
+      <section className="page-heading">
+        <div>
+          <p className="eyebrow">BOOK MANAGEMENT</p>
+          <h1>Book Catalogue</h1>
+          <p className="subtitle">
+            Manage your library books.
+          </p>
+        </div>
 
-        <footer className="footer">
-          Library Management System
-          <span>React + Spring Boot + MySQL</span>
-        </footer>
-      </main>
+        <button
+          className="primary-button"
+          type="button"
+          onClick={() => {
+            setEditingBookId(null);
+            setForm(emptyForm);
+            setShowForm(true);
+          }}
+        >
+          + Add Book
+        </button>
+      </section>
+
+      <BookCatalogue
+        filteredBooks={filteredBooks}
+        categories={categories}
+        search={search}
+        setSearch={setSearch}
+        category={category}
+        setCategory={setCategory}
+        loading={loading}
+        deleteBook={deleteBook}
+        handleEdit={handleEdit}
+        books={books}
+      />
+    </>
+  )}
+
+  {/* Members Page */}
+  {activePage === "Members" && <Members />}
+
+  {/* Borrow Page */}
+  {activePage === "Borrow" && (
+    <section className="page-heading">
+      <div>
+        <p className="eyebrow">TRANSACTIONS</p>
+        <h1>Borrow & Return</h1>
+        <p className="subtitle">
+          This section will be added next.
+        </p>
+      </div>
+    </section>
+  )}
+
+  <footer className="footer">
+    Library Management System
+    <span>React + Spring Boot + MySQL</span>
+  </footer>
+</main>
 
       {/* Add Book Modal */}
       <BookFormModal

@@ -1,0 +1,148 @@
+
+.members-page {
+    padding: 28px 32px;
+    color: #1e293b;
+}
+
+.members-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.members-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.members-header p {
+    color: #64748b;
+    margin: 0;
+    font-size: 14px;
+}
+
+.members-header button,
+.member-form button[type="submit"] {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.members-page > input {
+    width: 100%;
+    max-width: 380px;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+.members-page > input:focus,
+.member-form input:focus,
+.member-form select:focus {
+    border-color: #2563eb;
+}
+
+.members-page table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.members-page th,
+.members-page td {
+    padding: 15px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.members-page th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+.members-page td {
+    color: #334155;
+}
+
+.members-page td button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 6px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-weight: 500;
+}
+
+.members-page td button:last-child {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.member-form {
+    margin-top: 24px;
+    padding: 24px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    max-width: 550px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.member-form h2 {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+.member-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.member-form input,
+.member-form select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+}
+
+.member-form button[type="button"] {
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    padding: 11px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .members-page {
+        padding: 20px 14px;
+        overflow-x: auto;
+    }
+
+    .members-header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .members-page table {
+        min-width: 750px;
+    }
+}
