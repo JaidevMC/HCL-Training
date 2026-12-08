@@ -7,6 +7,7 @@ import BookCatalogue from "./components/books/BookCatalogue";
 import BookFormModal from "./components/books/BookFormModal";
 import useBooks from "./hooks/useBooks";
 import Members from "./components/members/Members";
+import Borrowings from "./components/borrowings/Borrowings";
 
 const emptyForm = {
   title: "",
@@ -271,17 +272,7 @@ async function saveBook(event) {
   {activePage === "Members" && <Members />}
 
   {/* Borrow Page */}
-  {activePage === "Borrow" && (
-    <section className="page-heading">
-      <div>
-        <p className="eyebrow">TRANSACTIONS</p>
-        <h1>Borrow & Return</h1>
-        <p className="subtitle">
-          This section will be added next.
-        </p>
-      </div>
-    </section>
-  )}
+  {activePage === "Borrow" && <Borrowings />}
 
   <footer className="footer">
     Library Management System

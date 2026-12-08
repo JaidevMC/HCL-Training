@@ -1,0 +1,201 @@
+
+.borrowings-page {
+    padding: 24px;
+}
+
+/* Page Header */
+.borrowings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.borrowings-header h1 {
+    margin-bottom: 6px;
+}
+
+.borrowings-header p {
+    color: #777;
+    font-size: 16px;
+}
+
+/* Header Button */
+.borrowings-header button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.borrowings-header button:hover {
+    background: #1d4ed8;
+}
+
+/* Issue Book Form */
+.borrowings-form {
+    background: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.borrowings-form h2 {
+    font-size: 24px;
+    color: #1e293b;
+    margin-bottom: 22px;
+}
+
+.borrowings-form form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-end;
+}
+
+.borrowings-form form div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.borrowings-form label {
+    font-size: 17px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.borrowings-form select {
+    width: 250px;
+    padding: 14px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    color: #374151;
+    font-size: 16px;
+    outline: none;
+}
+
+.borrowings-form select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Form Buttons */
+.borrowings-form button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.borrowings-form button[type="submit"] {
+    background: #2563eb;
+    color: white;
+}
+
+.borrowings-form button[type="submit"]:hover {
+    background: #1d4ed8;
+}
+
+.borrowings-form button[type="button"] {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.borrowings-form button[type="button"]:hover {
+    background: #e5e7eb;
+}
+
+/* Borrowings Table */
+.borrowings-table-container {
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+.borrowings-table-container table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.borrowings-table-container th {
+    background: #e8eef8;
+    color: #1e3a5f;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 18px 16px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #dbe3ef;
+}
+
+.borrowings-table-container td {
+    color: #374151;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 18px 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.borrowings-table-container tbody tr:hover {
+    background: #f5f8ff;
+}
+
+/* Status Labels */
+.status-borrowed,
+.status-returned,
+.status-overdue {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.status-borrowed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-returned {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.return-book-btn {
+    padding: 10px 20px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.return-book-btn:hover {
+    background: #6d28d9;
+    transform: translateY(-2px);
+}
+
+.borrowings-table-container td span {
+    font-size: 15px;
+    font-weight: 600;
+}

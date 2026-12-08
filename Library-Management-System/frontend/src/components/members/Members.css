@@ -1,28 +1,32 @@
 
+/* Members Page */
 .members-page {
     padding: 28px 32px;
     color: #1e293b;
 }
 
+/* Page Header */
 .members-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 26px;
 }
 
 .members-header h1 {
     font-size: 26px;
     font-weight: 700;
     margin: 0 0 6px;
+    color: #1e293b;
 }
 
 .members-header p {
     color: #64748b;
     margin: 0;
-    font-size: 14px;
+    font-size: 15px;
 }
 
+/* Add Member Button */
 .members-header button,
 .member-form button[type="submit"] {
     background: #2563eb;
@@ -31,9 +35,18 @@
     padding: 11px 18px;
     border-radius: 8px;
     cursor: pointer;
+    font-size: 14px;
     font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
+.members-header button:hover,
+.member-form button[type="submit"]:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* Search Input */
 .members-page > input {
     width: 100%;
     max-width: 380px;
@@ -42,14 +55,20 @@
     border-radius: 8px;
     margin-bottom: 20px;
     outline: none;
+    font-size: 14px;
+    color: #334155;
+    background: white;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .members-page > input:focus,
 .member-form input:focus,
 .member-form select:focus {
     border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
+/* Members Table */
 .members-page table {
     width: 100%;
     border-collapse: collapse;
@@ -60,7 +79,7 @@
 
 .members-page th,
 .members-page td {
-    padding: 15px 16px;
+    padding: 16px;
     text-align: left;
     border-bottom: 1px solid #e2e8f0;
     font-size: 14px;
@@ -69,22 +88,39 @@
 .members-page th {
     background: #f8fafc;
     color: #475569;
-    font-weight: 600;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .members-page td {
     color: #334155;
+    font-weight: 400;
 }
 
+.members-page tbody tr {
+    transition: background 0.2s ease;
+}
+
+.members-page tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Edit and Delete Buttons */
 .members-page td button {
-    padding: 7px 12px;
+    padding: 8px 13px;
     border: none;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
     margin-right: 6px;
     background: #eff6ff;
     color: #2563eb;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.members-page td button:hover {
+    background: #dbeafe;
 }
 
 .members-page td button:last-child {
@@ -92,9 +128,14 @@
     color: #dc2626;
 }
 
+.members-page td button:last-child:hover {
+    background: #fee2e2;
+}
+
+/* Member Form */
 .member-form {
     margin-top: 24px;
-    padding: 24px;
+    padding: 26px;
     background: white;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
@@ -103,25 +144,32 @@
 }
 
 .member-form h2 {
-    margin: 0 0 20px;
-    font-size: 20px;
+    margin: 0 0 22px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #1e293b;
 }
 
 .member-form form {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 15px;
 }
 
 .member-form input,
 .member-form select {
     width: 100%;
-    padding: 11px 12px;
+    padding: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
     outline: none;
+    font-size: 14px;
+    color: #334155;
+    background: white;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Cancel Button */
 .member-form button[type="button"] {
     background: #e2e8f0;
     color: #334155;
@@ -129,8 +177,16 @@
     padding: 11px;
     border-radius: 7px;
     cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
 }
 
+.member-form button[type="button"]:hover {
+    background: #cbd5e1;
+}
+
+/* Responsive Design */
 @media (max-width: 768px) {
     .members-page {
         padding: 20px 14px;
@@ -142,7 +198,15 @@
         gap: 15px;
     }
 
+    .members-header h1 {
+        font-size: 23px;
+    }
+
     .members-page table {
         min-width: 750px;
+    }
+
+    .member-form {
+        max-width: 100%;
     }
 }
