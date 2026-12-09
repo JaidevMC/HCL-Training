@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 import java.util.List;
+import com.library.backend.service.ReservationService;
 
 @RestController
 @RequestMapping("/api/borrowings")
@@ -28,6 +29,15 @@ public class BorrowingController {
 
     @Autowired
     private MemberRepository memberRepository;
+
+    @Autowired
+    private ReservationService reservationService;
+
+    @Value("${library.borrowing-limit.student}")
+    private int studentBorrowingLimit;
+
+    @Value("${library.borrowing-limit.faculty}")
+    private int facultyBorrowingLimit;
 
     // Get all borrowing records
     @GetMapping
@@ -53,6 +63,42 @@ public class BorrowingController {
         Book book = bookOptional.get();
         Member member = memberOptional.get();
 
+        boolean alreadyBorrowed =
+                borrowingRepository.existsByBook_IdAndMember_IdAndStatus(
+                        bookId, memberId, "BORROWED"
+                );
+
+        if (alreadyBorrowed) {
+            return "You have already borrowed this book.";
+        }
+
+        long currentBorrowedCount =
+                borrowingRepository.countByMember_IdAndStatus(
+                        memberId, "BORROWED"
+                );
+
+        int borrowingLimit;
+
+        if (member.getMembershipType().equalsIgnoreCase("Student")) {
+            borrowingLimit = studentBorrowingLimit;
+        } else if (member.getMembershipType().equalsIgnoreCase("Faculty")) {
+            borrowingLimit = facultyBorrowingLimit;
+        } else {
+            return "Invalid member type";
+        }
+
+        if (currentBorrowedCount >= borrowingLimit) {
+            return "Borrowing limit reached. Your limit is "
+                    + borrowingLimit + " books.";
+        }
+
+        boolean reservedForAnotherMember =
+                reservationService.isReservedForAnotherMember(bookId, memberId);
+
+        if (reservedForAnotherMember) {
+            return "This book is reserved for another member.";
+        }
+
         long borrowedCount =
                 borrowingRepository.countByBook_IdAndStatus(bookId, "BORROWED");
 
@@ -69,6 +115,8 @@ public class BorrowingController {
         );
 
         borrowingRepository.save(borrowing);
+
+        reservationService.fulfillReservation(bookId, memberId);
 
         return "Book issued successfully";
     }
@@ -93,6 +141,9 @@ public class BorrowingController {
         borrowing.setStatus("RETURNED");
 
         borrowingRepository.save(borrowing);
+
+        Long bookId = borrowing.getBook().getId();
+        reservationService.makeNextReservationAvailable(bookId);
 
         return "Book returned successfully";
     }

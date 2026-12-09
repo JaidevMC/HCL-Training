@@ -43,6 +43,14 @@ function Sidebar({ activePage, setActivePage }) {
                 <span>↔</span> Borrow & Return
             </button>
 
+            <button
+                className={`nav-link ${activePage === "Reservations" ? "active" : ""}`}
+                type="button"
+                onClick={() => setActivePage("Reservations")}
+            >
+                <span>↔</span> Reservations
+            </button>
+
             <div className="sidebar-bottom">
                 <div className="help-card">
                     <h3>Your library, organized</h3>

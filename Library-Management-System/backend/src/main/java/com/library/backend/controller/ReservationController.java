@@ -1,0 +1,132 @@
+
+package com.library.backend.controller;
+
+import com.library.backend.Reservation;
+import com.library.backend.Book;
+import com.library.backend.Member;
+import com.library.backend.repository.ReservationRepository;
+import com.library.backend.repository.BookRepository;
+import com.library.backend.repository.MemberRepository;
+import com.library.backend.repository.BorrowingRepository;
+
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.List;
+import com.library.backend.service.ReservationService;
+
+@RestController
+@RequestMapping("/api/reservations")
+@CrossOrigin(origins = "http://localhost:5173")
+public class ReservationController {
+
+    private final ReservationRepository reservationRepository;
+    private final BookRepository bookRepository;
+    private final MemberRepository memberRepository;
+    private final BorrowingRepository borrowingRepository;
+    private final ReservationService reservationService;
+
+    public ReservationController(
+            ReservationRepository reservationRepository,
+            BookRepository bookRepository,
+            MemberRepository memberRepository,
+            BorrowingRepository borrowingRepository,
+            ReservationService reservationService) {
+
+        this.reservationRepository = reservationRepository;
+        this.bookRepository = bookRepository;
+        this.memberRepository = memberRepository;
+        this.borrowingRepository = borrowingRepository;
+        this.reservationService = reservationService;
+    }
+
+    // Get all reservations
+    @GetMapping
+    public List<Reservation> getAllReservations() {
+        return reservationRepository.findAll();
+    }
+
+    // Create a reservation
+    @PostMapping
+    public ResponseEntity<?> createReservation(
+            @RequestParam Long bookId,
+            @RequestParam Long memberId) {
+
+        Book book = bookRepository.findById(bookId).orElse(null);
+        Member member = memberRepository.findById(memberId).orElse(null);
+
+        if (book == null) {
+            return ResponseEntity.badRequest().body("Book not found");
+        }
+
+        if (member == null) {
+            return ResponseEntity.badRequest().body("Member not found");
+        }
+
+        long borrowedCount =
+                borrowingRepository.countByBook_IdAndStatus(bookId, "BORROWED");
+
+        List<Reservation> availableReservations =
+                reservationRepository
+                        .findByBook_IdAndStatusOrderByReservationDateAscIdAsc(
+                                bookId, "AVAILABLE");
+
+        long allocatedCount = borrowedCount + availableReservations.size();
+
+        if (allocatedCount < book.getQuantity()) {
+            return ResponseEntity.badRequest()
+                    .body("Book is available. You can borrow it instead of reserving.");
+        }
+
+        boolean alreadyReserved = reservationRepository
+                .existsByBook_IdAndMember_IdAndStatusIn(
+                        bookId,
+                        memberId,
+                        List.of("PENDING", "AVAILABLE")
+                );
+
+        if (alreadyReserved) {
+            return ResponseEntity.badRequest()
+                    .body("You already have a pending reservation for this book.");
+        }
+
+        Reservation reservation = new Reservation(
+                book, member, LocalDate.now(), "PENDING");
+
+        return ResponseEntity.ok(reservationRepository.save(reservation));
+    }
+
+    // Cancel a reservation
+    @PutMapping("/cancel/{id}")
+    public ResponseEntity<?> cancelReservation(@PathVariable Long id) {
+
+        Reservation reservation = reservationRepository.findById(id).orElse(null);
+
+        if (reservation == null) {
+            return ResponseEntity.badRequest().body("Reservation not found");
+        }
+
+        if ("CANCELLED".equals(reservation.getStatus())) {
+            return ResponseEntity.badRequest().body("Reservation already cancelled");
+        }
+
+        if ("FULFILLED".equals(reservation.getStatus())) {
+            return ResponseEntity.badRequest().body("Reservation already fulfilled");
+        }
+
+        boolean wasAvailable = "AVAILABLE".equals(reservation.getStatus());
+
+        Long bookId = reservation.getBook().getId();
+
+        reservation.setStatus("CANCELLED");
+        reservationRepository.save(reservation);
+
+        if (wasAvailable) {
+            reservationService.makeNextReservationAvailable(bookId);
+        }
+
+        return ResponseEntity.ok("Reservation cancelled successfully");
+    }
+}

@@ -8,6 +8,7 @@ import BookFormModal from "./components/books/BookFormModal";
 import useBooks from "./hooks/useBooks";
 import Members from "./components/members/Members";
 import Borrowings from "./components/borrowings/Borrowings";
+import Reservations from "./components/reservations/Reservations";
 
 const emptyForm = {
   title: "",
@@ -268,11 +269,11 @@ async function saveBook(event) {
     </>
   )}
 
-  {/* Members Page */}
   {activePage === "Members" && <Members />}
 
-  {/* Borrow Page */}
   {activePage === "Borrow" && <Borrowings />}
+
+  {activePage === "Reservations" && <Reservations />}
 
   <footer className="footer">
     Library Management System
