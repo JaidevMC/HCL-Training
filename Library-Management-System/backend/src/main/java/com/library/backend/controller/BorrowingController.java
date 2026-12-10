@@ -15,6 +15,8 @@ import java.util.Optional;
 
 import java.util.List;
 import com.library.backend.service.ReservationService;
+import com.library.backend.service.FineService;
+import org.springframework.beans.factory.annotation.Value;
 
 @RestController
 @RequestMapping("/api/borrowings")
@@ -32,6 +34,9 @@ public class BorrowingController {
 
     @Autowired
     private ReservationService reservationService;
+
+    @Autowired
+    private FineService fineService;
 
     @Value("${library.borrowing-limit.student}")
     private int studentBorrowingLimit;
@@ -141,6 +146,8 @@ public class BorrowingController {
         borrowing.setStatus("RETURNED");
 
         borrowingRepository.save(borrowing);
+
+        fineService.calculateFine(borrowing);
 
         Long bookId = borrowing.getBook().getId();
         reservationService.makeNextReservationAvailable(bookId);
