@@ -1,0 +1,79 @@
+--- ALL STUDENTS ---
+ID: 1 | Name: Arun     | Dept: ECE  | Sem: 5 | Marks: 85, 90, 80 | Total: 255 | Percentage: 85.00%
+ID: 2 | Name: Ravi     | Dept: CSE  | Sem: 5 | Marks: 70, 65, 75 | Total: 210 | Percentage: 70.00%
+ID: 3 | Name: Priya    | Dept: ECE  | Sem: 5 | Marks: 95, 92, 98 | Total: 285 | Percentage: 95.00%
+ID: 4 | Name: Kumar    | Dept: IT   | Sem: 5 | Marks: 60, 70, 65 | Total: 195 | Percentage: 65.00%
+ID: 5 | Name: Divya    | Dept: CSE  | Sem: 5 | Marks: 88, 85, 90 | Total: 263 | Percentage: 87.67%
+ID: 6 | Name: Karthik  | Dept: MECH | Sem: 5 | Marks: 55, 60, 65 | Total: 180 | Percentage: 60.00%
+ID: 7 | Name: Sneha    | Dept: ECE  | Sem: 5 | Marks: 78, 82, 80 | Total: 240 | Percentage: 80.00%
+ID: 8 | Name: Vijay    | Dept: IT   | Sem: 5 | Marks: 72, 75, 78 | Total: 225 | Percentage: 75.00%
+ID: 9 | Name: Anitha   | Dept: CSE  | Sem: 5 | Marks: 91, 89, 93 | Total: 273 | Percentage: 91.00%
+ID: 10 | Name: Rahul    | Dept: MECH | Sem: 5 | Marks: 65, 68, 70 | Total: 203 | Percentage: 67.67%
+
+--- STUDENTS ABOVE 75% ---
+ID: 1 | Name: Arun     | Dept: ECE  | Sem: 5 | Marks: 85, 90, 80 | Total: 255 | Percentage: 85.00%
+ID: 3 | Name: Priya    | Dept: ECE  | Sem: 5 | Marks: 95, 92, 98 | Total: 285 | Percentage: 95.00%
+ID: 5 | Name: Divya    | Dept: CSE  | Sem: 5 | Marks: 88, 85, 90 | Total: 263 | Percentage: 87.67%
+ID: 7 | Name: Sneha    | Dept: ECE  | Sem: 5 | Marks: 78, 82, 80 | Total: 240 | Percentage: 80.00%
+ID: 9 | Name: Anitha   | Dept: CSE  | Sem: 5 | Marks: 91, 89, 93 | Total: 273 | Percentage: 91.00%
+
+Overall Average Marks: 77.63
+
+--- TOPPER ---
+ID: 3 | Name: Priya    | Dept: ECE  | Sem: 5 | Marks: 95, 92, 98 | Total: 285 | Percentage: 95.00%
+
+--- DEPARTMENT-WISE STUDENTS ---
+
+Department: CSE
+ID: 2 | Name: Ravi     | Dept: CSE  | Sem: 5 | Marks: 70, 65, 75 | Total: 210 | Percentage: 70.00%
+ID: 5 | Name: Divya    | Dept: CSE  | Sem: 5 | Marks: 88, 85, 90 | Total: 263 | Percentage: 87.67%
+ID: 9 | Name: Anitha   | Dept: CSE  | Sem: 5 | Marks: 91, 89, 93 | Total: 273 | Percentage: 91.00%
+
+Department: ECE
+ID: 1 | Name: Arun     | Dept: ECE  | Sem: 5 | Marks: 85, 90, 80 | Total: 255 | Percentage: 85.00%
+ID: 3 | Name: Priya    | Dept: ECE  | Sem: 5 | Marks: 95, 92, 98 | Total: 285 | Percentage: 95.00%
+ID: 7 | Name: Sneha    | Dept: ECE  | Sem: 5 | Marks: 78, 82, 80 | Total: 240 | Percentage: 80.00%
+
+Department: MECH
+ID: 6 | Name: Karthik  | Dept: MECH | Sem: 5 | Marks: 55, 60, 65 | Total: 180 | Percentage: 60.00%
+ID: 10 | Name: Rahul    | Dept: MECH | Sem: 5 | Marks: 65, 68, 70 | Total: 203 | Percentage: 67.67%
+
+Department: IT
+ID: 4 | Name: Kumar    | Dept: IT   | Sem: 5 | Marks: 60, 70, 65 | Total: 195 | Percentage: 65.00%
+ID: 8 | Name: Vijay    | Dept: IT   | Sem: 5 | Marks: 72, 75, 78 | Total: 225 | Percentage: 75.00%
+
+--- RANK LIST ---
+ID: 3 | Name: Priya    | Dept: ECE  | Sem: 5 | Marks: 95, 92, 98 | Total: 285 | Percentage: 95.00%
+ID: 9 | Name: Anitha   | Dept: CSE  | Sem: 5 | Marks: 91, 89, 93 | Total: 273 | Percentage: 91.00%
+ID: 5 | Name: Divya    | Dept: CSE  | Sem: 5 | Marks: 88, 85, 90 | Total: 263 | Percentage: 87.67%
+ID: 1 | Name: Arun     | Dept: ECE  | Sem: 5 | Marks: 85, 90, 80 | Total: 255 | Percentage: 85.00%
+ID: 7 | Name: Sneha    | Dept: ECE  | Sem: 5 | Marks: 78, 82, 80 | Total: 240 | Percentage: 80.00%
+ID: 8 | Name: Vijay    | Dept: IT   | Sem: 5 | Marks: 72, 75, 78 | Total: 225 | Percentage: 75.00%
+ID: 2 | Name: Ravi     | Dept: CSE  | Sem: 5 | Marks: 70, 65, 75 | Total: 210 | Percentage: 70.00%
+ID: 10 | Name: Rahul    | Dept: MECH | Sem: 5 | Marks: 65, 68, 70 | Total: 203 | Percentage: 67.67%
+ID: 4 | Name: Kumar    | Dept: IT   | Sem: 5 | Marks: 60, 70, 65 | Total: 195 | Percentage: 65.00%
+ID: 6 | Name: Karthik  | Dept: MECH | Sem: 5 | Marks: 55, 60, 65 | Total: 180 | Percentage: 60.00%
+
+--- STUDENT SEARCH ---
+ID: 3 | Name: Priya    | Dept: ECE  | Sem: 5 | Marks: 95, 92, 98 | Total: 285 | Percentage: 95.00%
+Student with ID 100 not found
+
+--- DEPARTMENT PERFORMANCE ---
+Department Performance Report
+---------------------------------------
+Department: CSE  | Students: 3 | Average: 82.89%
+Department: ECE  | Students: 3 | Average: 86.67%
+Department: MECH | Students: 2 | Average: 63.83%
+Department: IT   | Students: 2 | Average: 70.00%
+
+
+--- ASYNCHRONOUS REPORT ---
+Report generation started...
+Department Performance Report
+---------------------------------------
+Department: CSE  | Students: 3 | Average: 82.89%
+Department: ECE  | Students: 3 | Average: 86.67%
+Department: MECH | Students: 2 | Average: 63.83%
+Department: IT   | Students: 2 | Average: 70.00%
+
+Report generation completed.
