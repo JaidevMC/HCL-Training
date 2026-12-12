@@ -48,7 +48,23 @@ function Sidebar({ activePage, setActivePage }) {
                 type="button"
                 onClick={() => setActivePage("Reservations")}
             >
-                <span>↔</span> Reservations
+                <span>📅</span> Reservations
+            </button>
+
+            <button
+                className={`nav-link ${activePage === "Fines" ? "active" : ""}`}
+                type="button"
+                onClick={() => setActivePage("Fines")}
+            >
+                <span>₹</span> Fines
+            </button>
+
+            <button
+                className={`nav-link ${activePage === "Reports" ? "active" : ""}`}
+                type="button"
+                onClick={() => setActivePage("Reports")}
+            >
+                <span>📊</span> Reports
             </button>
 
             <div className="sidebar-bottom">

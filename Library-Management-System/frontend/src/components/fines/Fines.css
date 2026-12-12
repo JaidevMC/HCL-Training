@@ -1,0 +1,81 @@
+
+.fines-page {
+    width: 100%;
+    padding: 25px;
+    color: #272941;
+}
+
+.fines-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.fines-header h1 {
+    font-size: 26px;
+    margin: 0 0 8px;
+}
+
+.fines-header p {
+    color: #777;
+    margin: 0;
+}
+
+.fines-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #e9eaf2;
+    border-radius: 10px;
+}
+
+.fines-table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+.fines-table-container th,
+.fines-table-container td {
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.fines-table-container th {
+    background: #f7f8fc;
+    color: #555;
+    font-weight: 600;
+}
+
+.fines-table-container td {
+    color: #444;
+}
+
+.fines-table-container tr:last-child td {
+    border-bottom: none;
+}
+
+.fines-table-container button {
+    background: #fff0f0;
+    color: #dc3545;
+    border: 1px solid #ffd5d5;
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.fines-table-container button:hover {
+    background: #dc3545;
+    color: white;
+}
+
+.fine-message {
+    margin-bottom: 15px;
+    padding: 12px;
+    background: #f0f4ff;
+    color: #3949ab;
+    border-radius: 6px;
+}
