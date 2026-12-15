@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: BookNest
+
+app:
+  name: BookNest
+  version: 1.0
+  support-email: library@booknest.com

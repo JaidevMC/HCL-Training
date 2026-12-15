@@ -1,0 +1,11 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+  application:
+    name: BookNest
+
+app:
+  name: BookNest
+  version: 1.0-PROD
+  support-email: support@booknest.com
