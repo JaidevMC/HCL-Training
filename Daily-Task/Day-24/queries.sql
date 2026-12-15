@@ -7,10 +7,7 @@ WHERE available_copies > 0
 ORDER BY title;
 
 -- Task 2: Display borrowing details with book and member names
-SELECT br.id AS borrowing_id,
-       b.title,
-       m.name AS member_name,
-       br.borrow_date,
+SELECT br.id AS borrowing_id,b.title,m.name AS member_name,br.borrow_date,
        br.due_date,
        br.status
 FROM borrowings br

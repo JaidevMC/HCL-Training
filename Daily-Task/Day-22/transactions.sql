@@ -1,4 +1,5 @@
 USE library_db;
+SELECT CONNECTION_ID();
 -- 1. BANK TRANSFER LAB
 
 CREATE TABLE accounts (
@@ -17,7 +18,6 @@ SELECT * FROM accounts;
 -- 2. SUCCESSFUL TRANSFER USING COMMIT
 
 START TRANSACTION;
-
 UPDATE accounts
 SET balance = balance - 500
 WHERE id = 1;
@@ -74,7 +74,13 @@ START TRANSACTION;
 
 SELECT balance INTO @balance1
 FROM accounts WHERE id = 1;
+UPDATE accounts
+SET balance = @balance1 - 500
+WHERE id = 1;
 
+COMMIT;
+
+SELECT * FROM accounts;
 START TRANSACTION;
 
 SELECT balance INTO @balance2

@@ -14,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.List;
 import com.library.backend.service.ReservationService;
 
 @RestController
@@ -63,6 +62,11 @@ public class ReservationController {
 
         if (member == null) {
             return ResponseEntity.badRequest().body("Member not found");
+        }
+
+        if (reservationService.hasActiveBorrowing(bookId, memberId)) {
+            return ResponseEntity.badRequest()
+                    .body("You have already borrowed this book. Return it before reserving it again.");
         }
 
         long borrowedCount =

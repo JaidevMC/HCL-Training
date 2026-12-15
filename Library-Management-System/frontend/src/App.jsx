@@ -2,7 +2,7 @@ import {useMemo, useState } from "react";
 import "./App.css";
 import Sidebar from "./components/layout/Sidebar";
 import Topbar from "./components/layout/Topbar";
-import StatsCards from "./components/dashboard/StatsCards";
+import StatsCards from "./components/dashboards/StatsCards";
 import BookCatalogue from "./components/books/BookCatalogue";
 import BookFormModal from "./components/books/BookFormModal";
 import useBooks from "./hooks/useBooks";
@@ -11,6 +11,12 @@ import Borrowings from "./components/borrowings/Borrowings";
 import Reservations from "./components/reservations/Reservations";
 import Fines from "./components/fines/Fines";
 import Reports from "./components/reports/Reports";
+import Login from "./components/auth/Login";
+
+import AdminDashboard from "./components/dashboards/AdminDashboard";
+import LibrarianDashboard from "./components/dashboards/LibrarianDashboard";
+import StudentDashboard from "./components/dashboards/StudentDashboard";
+import FacultyDashboard from "./components/dashboards/FacultyDashboard";
 
 const emptyForm = {
   title: "",
@@ -35,6 +41,17 @@ function App() {
     saveBook: saveBookAPI,
     removeBook
 } = useBooks(setMessage);
+  const [loggedIn, setLoggedIn] = useState(
+      !!localStorage.getItem("token")
+  );
+  const [role, setRole] = useState(
+    localStorage.getItem("role")
+  );
+
+  const handleLogin = () => {
+    setRole(localStorage.getItem("role"));
+    setLoggedIn(true);
+};
 
 
   // Search and filter
@@ -156,12 +173,17 @@ async function saveBook(event) {
     }
 }
 
+if (!loggedIn) {
+    return <Login onLogin={handleLogin} />;
+}
+
   return (
     <div className="app">
       {/* Sidebar */}
       <Sidebar
         activePage={activePage}
         setActivePage={setActivePage}
+        role={role}
       />
 
       
@@ -184,52 +206,47 @@ async function saveBook(event) {
   )}
 
   {/* Dashboard Page */}
-  {activePage === "Dashboard" && (
+  {/* Role-Based Dashboards */}
+
+{activePage === "Dashboard" && (
     <>
-      <section className="page-heading">
-        <div>
-          <p className="eyebrow">LIBRARY OVERVIEW</p>
-          <h1>Welcome back, Admin!</h1>
-          <p className="subtitle">
-            Here's what's happening in your library today.
-          </p>
-        </div>
+        {role === "ADMIN" && (
+            <AdminDashboard />
+        )}
 
-        <button
-          className="primary-button"
-          type="button"
-          onClick={() => {
-            setActivePage("Books");
-            setEditingBookId(null);
-            setForm(emptyForm);
-            setShowForm(true);
-            setMessage("");
-          }}
-        >
-          + Add Book
-        </button>
-      </section>
+        {role === "LIBRARIAN" && (
+            <LibrarianDashboard
+                books={books}
+                availableTitles={availableTitles}
+                outOfStock={outOfStock}
+                totalCopies={totalCopies}
+                filteredBooks={filteredBooks}
+                categories={categories}
+                search={search}
+                setSearch={setSearch}
+                category={category}
+                setCategory={setCategory}
+                loading={loading}
+                deleteBook={deleteBook}
+                handleEdit={handleEdit}
+                setActivePage={setActivePage}
+                setEditingBookId={setEditingBookId}
+                setForm={setForm}
+                emptyForm={emptyForm}
+                setShowForm={setShowForm}
+                setMessage={setMessage}
+            />
+        )}
 
-      <StatsCards
-        books={books}
-        availableTitles={availableTitles}
-        outOfStock={outOfStock}
-        totalCopies={totalCopies}
-      />
-      <BookCatalogue
-        filteredBooks={filteredBooks}
-        categories={categories}
-        search={search}
-        setSearch={setSearch}
-        category={category}
-        setCategory={setCategory}
-        loading={loading}
-        deleteBook={deleteBook}
-        handleEdit={handleEdit}
-        books={books}
-      />
+        {role === "STUDENT" && (
+            <StudentDashboard />
+        )}
+
+        {role === "FACULTY" && (
+            <FacultyDashboard />
+        )}
     </>
-  )}
+)}
 
   {/* Book Catalogue Page */}
   {activePage === "Books" && (

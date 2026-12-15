@@ -3,6 +3,7 @@ package com.library.backend.service;
 import com.library.backend.Reservation;
 import com.library.backend.repository.ReservationRepository;
 import org.springframework.stereotype.Service;
+import com.library.backend.repository.BorrowingRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,9 +12,14 @@ import java.util.Optional;
 public class ReservationService {
 
     private final ReservationRepository reservationRepository;
+    private final BorrowingRepository borrowingRepository;
 
-    public ReservationService(ReservationRepository reservationRepository) {
+    public ReservationService(
+            ReservationRepository reservationRepository,
+            BorrowingRepository borrowingRepository) {
+
         this.reservationRepository = reservationRepository;
+        this.borrowingRepository = borrowingRepository;
     }
 
     public void makeNextReservationAvailable(Long bookId) {
@@ -68,5 +74,14 @@ public class ReservationService {
         }
 
         return false;
+    }
+
+    public boolean hasActiveBorrowing(Long bookId, Long memberId) {
+
+        return borrowingRepository.existsByBook_IdAndMember_IdAndStatus(
+                bookId,
+                memberId,
+                "BORROWED"
+        );
     }
 }

@@ -1,8 +1,20 @@
 const API_URL = "http://localhost:8080/api/books";
 
+// Get JWT token
+function getAuthHeaders() {
+    const token = localStorage.getItem("token");
+
+    return {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json",
+    };
+}
+
 // Get all books
 export async function getBooks() {
-    const response = await fetch(API_URL);
+    const response = await fetch(API_URL, {
+        headers: getAuthHeaders(),
+    });
 
     if (!response.ok) {
         throw new Error("Failed to fetch books");
@@ -15,9 +27,7 @@ export async function getBooks() {
 export async function createBook(book) {
     const response = await fetch(API_URL, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
+        headers: getAuthHeaders(),
         body: JSON.stringify(book),
     });
 
@@ -32,9 +42,7 @@ export async function createBook(book) {
 export async function updateBook(id, book) {
     const response = await fetch(`${API_URL}/${id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json",
-        },
+        headers: getAuthHeaders(),
         body: JSON.stringify(book),
     });
 
@@ -49,6 +57,7 @@ export async function updateBook(id, book) {
 export async function deleteBook(id) {
     const response = await fetch(`${API_URL}/${id}`, {
         method: "DELETE",
+        headers: getAuthHeaders(),
     });
 
     if (!response.ok) {

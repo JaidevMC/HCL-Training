@@ -1,56 +1,27 @@
-const API_URL = "http://localhost:8080/api/reports";
+
+import { apiRequest } from "./api";
 
 export const getLibrarySummary = async () => {
-
-    const response = await fetch(`${API_URL}/summary`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch library summary");
-    }
-
+    const response = await apiRequest("/api/reports/summary");
     return response.json();
 };
 
 export const getOverdueBooks = async () => {
-
-    const response = await fetch(`${API_URL}/overdue`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch overdue books");
-    }
-
+    const response = await apiRequest("/api/reports/overdue");
     return response.json();
 };
 
 export const getFinesCollected = async () => {
-
-    const response = await fetch(`${API_URL}/fines-collected`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch collected fines");
-    }
-    
+    const response = await apiRequest("/api/reports/fines-collected");
     return response.json();
 };
 
 export const getPendingFines = async () => {
-
-    const response = await fetch(`${API_URL}/pending-fines`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch pending fines");
-    }
-
+    const response = await apiRequest("/api/reports/pending-fines");
     return response.json();
 };
 
 export const getMostBorrowedBooks = async () => {
-
-    const response = await fetch(`${API_URL}/most-borrowed`);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch most borrowed books");
-    }
-
+    const response = await apiRequest("/api/reports/most-borrowed");
     return response.json();
 };

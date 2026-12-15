@@ -1,46 +1,29 @@
 
-const API_URL = "http://localhost:8080/api/reservations";
+import { apiRequest } from "./api";
 
 // Get all reservations
 export const getReservations = async () => {
-    const response = await fetch(API_URL);
-
-    if (!response.ok) {
-        throw new Error("Failed to fetch reservations");
-    }
-
+    const response = await apiRequest("/api/reservations");
     return response.json();
 };
 
 // Create a reservation
 export const createReservation = async (bookId, memberId) => {
-    const response = await fetch(
-        `${API_URL}?bookId=${bookId}&memberId=${memberId}`,
+    const response = await apiRequest(
+        `/api/reservations?bookId=${bookId}&memberId=${memberId}`,
         {
-            method: "POST"
+            method: "POST",
         }
     );
 
-    const data = await response.text();
-
-    if (!response.ok) {
-        throw new Error(data);
-    }
-
-    return data;
+    return response.text();
 };
 
 // Cancel a reservation
 export const cancelReservation = async (id) => {
-    const response = await fetch(`${API_URL}/cancel/${id}`, {
-        method: "PUT"
+    const response = await apiRequest(`/api/reservations/cancel/${id}`, {
+        method: "PUT",
     });
 
-    const data = await response.text();
-
-    if (!response.ok) {
-        throw new Error(data);
-    }
-
-    return data;
+    return response.text();
 };

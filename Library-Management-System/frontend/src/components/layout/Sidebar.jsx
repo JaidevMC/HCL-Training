@@ -1,4 +1,33 @@
-function Sidebar({ activePage, setActivePage }) {
+
+function Sidebar({ activePage, setActivePage, role }) {
+
+    const menuItems = {
+        ADMIN: [
+            { name: "Dashboard", icon: "▦" },
+            { name: "Reports", icon: "📊" },
+        ],
+
+        LIBRARIAN: [
+            { name: "Dashboard", icon: "▦" },
+            { name: "Books", label: "Book Catalogue", icon: "▤" },
+            { name: "Members", icon: "♙" },
+            { name: "Borrow", label: "Borrow & Return", icon: "↔" },
+            { name: "Reservations", icon: "📅" },
+            { name: "Fines", icon: "₹" },
+            { name: "Reports", icon: "📊" },
+        ],
+
+        STUDENT: [
+            { name: "Dashboard", icon: "▦" },
+        ],
+
+        FACULTY: [
+            { name: "Dashboard", icon: "▦" },
+        ],
+    };
+
+    const items = menuItems[role] || [];
+
     return (
         <aside className="sidebar">
             <div className="brand">
@@ -11,61 +40,19 @@ function Sidebar({ activePage, setActivePage }) {
 
             <p className="nav-heading">MENU</p>
 
-            <button
-                className={`nav-link ${activePage === "Dashboard" ? "active" : ""}`}
-                type="button"
-                onClick={() => setActivePage("Dashboard")}
-            >
-                <span>▦</span> Dashboard
-            </button>
-
-            <button
-                className={`nav-link ${activePage === "Books" ? "active" : ""}`}
-                type="button"
-                onClick={() => setActivePage("Books")}
-            >
-                <span>▤</span> Book Catalogue
-            </button>
-
-            <button
-                className={`nav-link ${activePage === "Members" ? "active" : ""}`}
-                type="button"
-                onClick={() => setActivePage("Members")}
-            >
-                <span>♙</span> Members
-            </button>
-
-            <button
-                className={`nav-link ${activePage === "Borrow" ? "active" : ""}`}
-                type="button"
-                onClick={() => setActivePage("Borrow")}
-            >
-                <span>↔</span> Borrow & Return
-            </button>
-
-            <button
-                className={`nav-link ${activePage === "Reservations" ? "active" : ""}`}
-                type="button"
-                onClick={() => setActivePage("Reservations")}
-            >
-                <span>📅</span> Reservations
-            </button>
-
-            <button
-                className={`nav-link ${activePage === "Fines" ? "active" : ""}`}
-                type="button"
-                onClick={() => setActivePage("Fines")}
-            >
-                <span>₹</span> Fines
-            </button>
-
-            <button
-                className={`nav-link ${activePage === "Reports" ? "active" : ""}`}
-                type="button"
-                onClick={() => setActivePage("Reports")}
-            >
-                <span>📊</span> Reports
-            </button>
+            {items.map((item) => (
+                <button
+                    key={item.name}
+                    className={`nav-link ${
+                        activePage === item.name ? "active" : ""
+                    }`}
+                    type="button"
+                    onClick={() => setActivePage(item.name)}
+                >
+                    <span>{item.icon}</span>
+                    {item.label || item.name}
+                </button>
+            ))}
 
             <div className="sidebar-bottom">
                 <div className="help-card">
@@ -76,10 +63,12 @@ function Sidebar({ activePage, setActivePage }) {
                 </div>
 
                 <div className="profile">
-                    <div className="avatar">A</div>
+                    <div className="avatar">
+                        {role?.charAt(0) || "U"}
+                    </div>
                     <div>
-                        <strong>Library Admin</strong>
-                        <p>Administrator</p>
+                        <strong>{role || "User"}</strong>
+                        <p>{role || "Member"}</p>
                     </div>
                 </div>
             </div>
