@@ -1,0 +1,174 @@
+
+.student-fines-page {
+    padding: 24px;
+    color: #272941;
+}
+
+.student-fines-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.student-fines-header h2 {
+    font-size: 25px;
+    margin: 0 0 7px;
+    font-weight: 700;
+}
+
+.student-fines-header p {
+    color: #777b91;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Statistics */
+
+.student-fines-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 240px));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.student-fine-stat-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e9eaf1;
+    box-shadow: 0 3px 12px rgba(30, 35, 70, 0.04);
+}
+
+.student-fine-stat-card span {
+    color: #777b91;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.student-fine-stat-card h3 {
+    font-size: 26px;
+    margin: 12px 0 0;
+    color: #303451;
+}
+
+.student-fine-stat-card.pending h3 {
+    color: #e58b27;
+}
+
+/* Fine History */
+
+.student-fines-table-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    border: 1px solid #e9eaf1;
+    box-shadow: 0 3px 12px rgba(30, 35, 70, 0.04);
+}
+
+.student-fines-table-card > h3 {
+    font-size: 17px;
+    margin: 0 0 20px;
+}
+
+.student-fines-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.student-fines-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.student-fines-table th {
+    text-align: left;
+    padding: 14px 16px;
+    background: #f7f8fc;
+    color: #777b91;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.student-fines-table td {
+    padding: 16px;
+    border-bottom: 1px solid #eff0f5;
+    font-size: 13px;
+    color: #454963;
+}
+
+.student-fines-table tbody tr:hover {
+    background: #fafbff;
+}
+
+.fine-amount {
+    font-weight: 700;
+    color: #303451 !important;
+}
+
+/* Status */
+
+.fine-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.fine-status.pending {
+    background: #fff3df;
+    color: #c47b16;
+}
+
+.fine-status.paid {
+    background: #e4f7ec;
+    color: #219653;
+}
+
+/* Empty State */
+
+.student-fines-empty {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.student-fines-empty > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #e4f7ec;
+    color: #219653;
+    font-size: 25px;
+}
+
+.student-fines-empty h3 {
+    margin: 15px 0 8px;
+    font-size: 18px;
+}
+
+.student-fines-empty p {
+    color: #777b91;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .student-fines-page {
+        padding: 15px;
+    }
+
+    .student-fines-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .student-fines-table-card {
+        padding: 15px;
+    }
+}

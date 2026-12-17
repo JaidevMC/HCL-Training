@@ -7,7 +7,6 @@ import java.time.LocalDate;
 import java.util.List;
 import com.library.backend.Book;
 import java.util.ArrayList;
-import java.util.Comparator;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,6 +15,8 @@ import com.library.backend.repository.MemberRepository;
 import com.library.backend.repository.BorrowingRepository;
 import com.library.backend.repository.FineRepository;
 import com.library.backend.Fine;
+import com.library.backend.Member;
+import java.security.Principal;
 
 @RestController
 @RequestMapping("/api/reports")
@@ -118,5 +119,88 @@ public class ReportController {
                 )
         );
         return result;
+    }
+
+
+    @GetMapping("/member-activity")
+    public List<Map<String, Object>> getMemberActivityReport() {
+
+        List<Member> members = memberRepository.findAll();
+
+        List<Map<String, Object>> result = new ArrayList<>();
+
+        for (Member member : members) {
+
+            Map<String, Object> report = new HashMap<>();
+
+            report.put("memberId", member.getId());
+            report.put("memberName", member.getName());
+
+            report.put(
+                    "totalBorrowed",
+                    borrowingRepository.countByMember_Id(member.getId())
+            );
+
+            report.put(
+                    "currentlyBorrowed",
+                    borrowingRepository.countByMember_IdAndStatus(
+                            member.getId(), "BORROWED")
+            );
+
+            report.put(
+                    "returnedBooks",
+                    borrowingRepository.countByMember_IdAndStatus(
+                            member.getId(), "RETURNED")
+            );
+
+            result.add(report);
+        }
+
+        return result;
+    }
+
+    @GetMapping("/my-activity")
+    public Map<String, Object> getMyActivityReport(Principal principal) {
+
+        Member member = memberRepository
+                .findByEmail(principal.getName())
+                .orElseThrow(() -> new RuntimeException("Member not found"));
+
+        Map<String, Object> report = new HashMap<>();
+
+        report.put("memberName", member.getName());
+
+        report.put(
+                "totalBorrowed",
+                borrowingRepository.countByMember_Id(member.getId())
+        );
+
+        report.put(
+                "currentlyBorrowed",
+                borrowingRepository.countByMember_IdAndStatus(
+                        member.getId(), "BORROWED")
+        );
+
+        report.put(
+                "returnedBooks",
+                borrowingRepository.countByMember_IdAndStatus(
+                        member.getId(), "RETURNED")
+        );
+
+        List<Fine> fines = fineRepository.findByStatus("PENDING");
+
+        double pendingFine = 0;
+
+        for (Fine fine : fines) {
+            if (fine.getMember() != null &&
+                fine.getMember().getId().equals(member.getId())) {
+
+                pendingFine += fine.getAmount();
+            }
+        }
+
+        report.put("pendingFine", pendingFine);
+
+        return report;
     }
 }

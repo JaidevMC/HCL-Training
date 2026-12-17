@@ -16,6 +16,10 @@ import java.time.LocalDate;
 import java.util.List;
 import com.library.backend.service.ReservationService;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
 @RestController
 @RequestMapping("/api/reservations")
 @CrossOrigin(origins = "http://localhost:5173")
@@ -110,6 +114,108 @@ public class ReservationController {
 
         if (reservation == null) {
             return ResponseEntity.badRequest().body("Reservation not found");
+        }
+
+        if ("CANCELLED".equals(reservation.getStatus())) {
+            return ResponseEntity.badRequest().body("Reservation already cancelled");
+        }
+
+        if ("FULFILLED".equals(reservation.getStatus())) {
+            return ResponseEntity.badRequest().body("Reservation already fulfilled");
+        }
+
+        boolean wasAvailable = "AVAILABLE".equals(reservation.getStatus());
+
+        Long bookId = reservation.getBook().getId();
+
+        reservation.setStatus("CANCELLED");
+        reservationRepository.save(reservation);
+
+        if (wasAvailable) {
+            reservationService.makeNextReservationAvailable(bookId);
+        }
+
+        return ResponseEntity.ok("Reservation cancelled successfully");
+    }
+
+    // Get reservations of the logged-in student or faculty
+    @GetMapping("/student/my-reservations")
+    public List<Reservation> getMyReservations(
+            Authentication authentication) {
+
+        if (authentication == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please login first"
+            );
+        }
+
+        String email = authentication.getName();
+
+        Member member = memberRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Member record not found"
+                ));
+
+        return reservationRepository.findByMember_Id(member.getId());
+    }
+
+    @PostMapping("/student")
+    public ResponseEntity<?> createStudentReservation(
+            @RequestParam Long bookId,
+            Authentication authentication) {
+
+        if (authentication == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please login first"
+            );
+        }
+
+        String email = authentication.getName();
+
+        Member member = memberRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Member record not found"
+                ));
+
+        return createReservation(bookId, member.getId());
+    }
+
+    // Cancel reservation belonging to the logged-in student or faculty
+    @PutMapping("/student/cancel/{id}")
+    public ResponseEntity<?> cancelStudentReservation(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        if (authentication == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please login first"
+            );
+        }
+
+        String email = authentication.getName();
+
+        Member member = memberRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Member record not found"
+                ));
+
+        Reservation reservation = reservationRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Reservation not found"
+                ));
+
+        if (!reservation.getMember().getId().equals(member.getId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You cannot cancel another member's reservation"
+            );
         }
 
         if ("CANCELLED".equals(reservation.getStatus())) {

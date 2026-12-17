@@ -1,0 +1,563 @@
+/* ==============================
+   STUDENT BORROWING PAGE
+============================== */
+
+.student-borrowing-page {
+    --primary: #6546b5;
+    --primary-dark: #503492;
+    --heading: #35245f;
+    --border: #e8e3f5;
+    --muted: #80788f;
+
+    width: 100%;
+    padding: 28px;
+    box-sizing: border-box;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.student-borrowing-page * {
+    box-sizing: border-box;
+}
+
+/* Page heading */
+
+.student-borrowing-page h1 {
+    color: var(--heading);
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    margin: 0 0 10px;
+}
+
+.student-borrowing-page > p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.student-borrowing-page section {
+    margin-top: 30px;
+}
+
+.student-borrowing-page h2 {
+    color: var(--heading);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 22px;
+}
+
+/* ==============================
+   BORROW A BOOK SECTION
+============================== */
+
+.student-borrowing-page section:has(select) {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 5px 20px rgba(53, 36, 95, 0.06);
+}
+
+.student-borrowing-page section:has(select) h2 {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eeeaf5;
+}
+
+/* ==============================
+   SELECT BOOK LABEL
+============================== */
+
+.student-borrowing-page label {
+    display: block;
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #493775;
+}
+
+/* ==============================
+   SELECT BOOK DROPDOWN
+============================== */
+
+.student-borrowing-page select {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 45px 14px 18px;
+
+    background-color: #faf8ff;
+    color: #35245f;
+
+    border: 1.5px solid #ddd5ee;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236546b5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+
+    transition: all 0.2s ease;
+}
+
+.student-borrowing-page select:hover {
+    border-color: #a38bdc;
+    background-color: #ffffff;
+}
+
+.student-borrowing-page select:focus {
+    border-color: var(--primary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(101, 70, 181, 0.1);
+}
+
+.student-borrowing-page select option {
+    background: #ffffff;
+    color: #35245f;
+}
+
+.student-borrowing-page select option:disabled {
+    color: #a19aaa;
+}
+
+/* ==============================
+   ALL BUTTONS
+============================== */
+
+.student-borrowing-page button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 22px;
+
+    background: linear-gradient(
+        135deg,
+        #7655c9,
+        #593ba6
+    );
+
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.student-borrowing-page button:hover:not(:disabled) {
+    background: linear-gradient(
+        135deg,
+        #6546b5,
+        #49308b
+    );
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(101, 70, 181, 0.22);
+}
+
+.student-borrowing-page button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.student-borrowing-page button:focus-visible {
+    outline: 3px solid #bba6ef;
+    outline-offset: 3px;
+}
+
+.student-borrowing-page button:disabled {
+    background: #e1dce9;
+    color: #968da6;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ==============================
+   BORROW BOOK BUTTON
+============================== */
+
+.student-borrowing-page section:has(select) button {
+    min-width: 170px;
+    min-height: 46px;
+    margin-top: 20px;
+}
+
+/* ==============================
+   NOTIFICATION MESSAGE
+============================== */
+
+.borrow-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 20px 0;
+    padding: 16px 20px;
+
+    background: #f0ebff;
+    color: #6546b5;
+
+    border: 1px solid #e2d8fc;
+    border-left: 4px solid #7655c9;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.borrow-message.success {
+    background: #ecfdf3;
+    color: #15803d;
+    border-color: #bbf7d0;
+    border-left-color: #22c55e;
+}
+
+.borrow-message.error {
+    background: #fff1f2;
+    color: #be123c;
+    border-color: #fecdd3;
+    border-left-color: #e11d48;
+}
+
+/* ==============================
+   MY BORROWINGS SECTION
+============================== */
+
+.my-borrowings-section {
+    margin-top: 36px;
+}
+
+.my-borrowings-section h2 {
+    margin-bottom: 20px;
+}
+
+/* ==============================
+   BORROWINGS TABLE
+============================== */
+
+.borrowings-table-container {
+    width: 100%;
+    overflow-x: auto;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: 0 5px 20px rgba(53, 36, 95, 0.05);
+}
+
+.borrowings-table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+.borrowings-table-container th {
+    padding: 18px 22px;
+    background: #f3effb;
+    color: #513b91;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.borrowings-table-container td {
+    padding: 20px 22px;
+
+    color: #666078;
+    font-size: 14px;
+    font-weight: 500;
+
+    border-bottom: 1px solid #eeeaf5;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+/* Book name */
+
+.borrowings-table-container td:nth-child(2) {
+    color: #35245f;
+    font-weight: 650;
+}
+
+/* Alternate row background */
+
+.borrowings-table-container tbody tr:nth-child(even) {
+    background: #fcfbfe;
+}
+
+.borrowings-table-container tbody tr {
+    transition: background 0.2s ease;
+}
+
+.borrowings-table-container tbody tr:hover {
+    background: #f7f3ff;
+}
+
+.borrowings-table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==============================
+   RETURN BOOK BUTTON
+============================== */
+
+.borrowings-table-container button {
+    margin: 0;
+    padding: 10px 18px;
+
+    background: #f2edff;
+    color: #6546b5;
+    border: 1px solid #dcd0f5;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.borrowings-table-container button:hover:not(:disabled) {
+    background: #6546b5;
+    color: #ffffff;
+    border-color: #6546b5;
+}
+
+
+/* ==============================
+   BOOK CARDS
+============================== */
+
+.student-book-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(230px, 1fr)
+    );
+    gap: 22px;
+}
+
+.student-book-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-top: 4px solid #7655c9;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 12px rgba(53, 36, 95, 0.06);
+    transition: all 0.2s ease;
+}
+
+.student-book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(53, 36, 95, 0.12);
+}
+
+.student-book-card h3 {
+    color: var(--heading);
+    font-size: 18px;
+    margin: 0 0 14px;
+}
+
+.student-book-card p {
+    color: #746b85;
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+.student-book-card button {
+    width: 100%;
+    margin-top: 18px;
+}
+
+.student-book-card.selected {
+    background: #faf7ff;
+    border-color: #7655c9;
+    box-shadow: 0 0 0 3px rgba(118, 85, 201, 0.12);
+}
+
+/* ==============================
+   EMPTY STATE
+============================== */
+
+.empty-state {
+    padding: 40px 20px;
+    background: #faf8ff;
+    border: 2px dashed #ddd5ee;
+    border-radius: 14px;
+    text-align: center;
+    color: #9286aa;
+}
+
+/* ==============================
+   SCROLLBAR
+============================== */
+
+.borrowings-table-container::-webkit-scrollbar {
+    height: 7px;
+}
+
+.borrowings-table-container::-webkit-scrollbar-track {
+    background: #f5f1fc;
+}
+
+.borrowings-table-container::-webkit-scrollbar-thumb {
+    background: #c4b2e8;
+    border-radius: 10px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+    .student-borrowing-page {
+        padding: 16px;
+    }
+
+    .student-borrowing-page h1 {
+        font-size: 27px;
+    }
+
+    .student-borrowing-page h2 {
+        font-size: 20px;
+    }
+
+    .student-borrowing-page section:has(select) {
+        padding: 20px;
+    }
+
+    .borrowings-table-container th,
+    .borrowings-table-container td {
+        padding: 14px 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .student-borrowing-page {
+        padding: 12px;
+    }
+
+    .student-borrowing-page section:has(select) button {
+        width: 100%;
+    }
+
+    .student-book-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .student-borrowing-page * {
+        transition: none;
+        animation: none;
+    }
+}
+.student-borrowing-page .borrow-book-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 180px;
+    min-height: 46px;
+    margin-top: 20px;
+    padding: 12px 26px;
+
+    background: linear-gradient(135deg, #7655c9, #503492);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(101, 70, 181, 0.2);
+    transition: all 0.25s ease;
+}
+
+.student-borrowing-page .borrow-book-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #6546b5, #43277f);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(101, 70, 181, 0.3);
+}
+
+.student-borrowing-page .borrow-book-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.student-borrowing-page .borrow-book-btn:disabled {
+    background: #d9d2e8;
+    color: #9385ad;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.student-borrowing-page .borrow-book-btn:focus-visible {
+    outline: 3px solid #bba6ef;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .student-borrowing-page .borrow-book-btn {
+        width: 100%;
+    }
+}
+/* Common badge styling */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-badge.borrowed {
+    background: #fff3d9;
+    color: #a16207;
+}
+
+.status-badge.overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-badge.returned {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-badge.completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-badge.pending {
+    background: #ede9fe;
+    color: #6d28d9;
+}

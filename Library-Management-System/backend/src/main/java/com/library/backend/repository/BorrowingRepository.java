@@ -23,4 +23,8 @@ public interface BorrowingRepository extends JpaRepository<Borrowing, Long> {
             String status,
             LocalDate dueDate
     );
+
+    List<Borrowing> findByMember_Id(Long memberId);
+    long countByMember_Id(Long memberId);
+
 }

@@ -22,4 +22,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
             Long memberId,
             String status
     );
+
+    List<Reservation> findByMember_Id(Long memberId);
+
 }

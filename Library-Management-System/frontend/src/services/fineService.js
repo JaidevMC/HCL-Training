@@ -27,3 +27,9 @@ export const payFine = async (id) => {
 
     return response.text();
 };
+
+// Get fines belonging to the logged-in student
+export const getMyFines = async () => {
+    const response = await apiRequest("/api/fines/my-fines");
+    return response.json();
+};

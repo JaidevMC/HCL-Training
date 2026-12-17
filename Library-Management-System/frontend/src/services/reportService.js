@@ -25,3 +25,13 @@ export const getMostBorrowedBooks = async () => {
     const response = await apiRequest("/api/reports/most-borrowed");
     return response.json();
 };
+
+export const getMemberActivityReport = async () => {
+    const response = await apiRequest("/api/reports/member-activity");
+    return response.json();
+};
+
+export const getMyActivityReport = async () => {
+    const response = await apiRequest("/api/reports/my-activity");
+    return response.json();
+};

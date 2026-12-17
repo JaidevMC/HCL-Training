@@ -1,0 +1,157 @@
+
+.member-activity-page {
+    padding: 24px;
+    color: #272941;
+}
+
+.member-activity-header {
+    margin-bottom: 25px;
+}
+
+.member-activity-header h2 {
+    font-size: 25px;
+    margin: 0 0 7px;
+    font-weight: 700;
+}
+
+.member-activity-header p {
+    color: #777b91;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Summary Cards */
+
+.member-activity-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.member-activity-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e9eaf1;
+    box-shadow: 0 3px 12px rgba(30, 35, 70, 0.04);
+}
+
+.member-activity-card span {
+    color: #777b91;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.member-activity-card h3 {
+    font-size: 27px;
+    margin: 12px 0 0;
+    color: #303451;
+}
+
+/* Table */
+
+.member-activity-table-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    border: 1px solid #e9eaf1;
+    box-shadow: 0 3px 12px rgba(30, 35, 70, 0.04);
+}
+
+.member-activity-table-card > h3 {
+    font-size: 17px;
+    margin: 0 0 20px;
+}
+
+.member-activity-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.member-activity-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.member-activity-table th {
+    text-align: left;
+    padding: 14px 16px;
+    background: #f7f8fc;
+    color: #777b91;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.member-activity-table td {
+    padding: 16px;
+    border-bottom: 1px solid #eff0f5;
+    font-size: 13px;
+    color: #454963;
+}
+
+.member-activity-table tbody tr:hover {
+    background: #fafbff;
+}
+
+.member-name {
+    font-weight: 600;
+    color: #303451 !important;
+}
+
+/* Member Type */
+
+.member-type {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #eef0ff;
+    color: #555bb5;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Borrowing Counts */
+
+.borrowed-count {
+    color: #d58a20;
+    font-weight: 700;
+}
+
+.returned-count {
+    color: #219653;
+    font-weight: 700;
+}
+
+/* Empty State */
+
+.member-activity-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #777b91;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .member-activity-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .member-activity-page {
+        padding: 15px;
+    }
+
+    .member-activity-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .member-activity-table-card {
+        padding: 15px;
+    }
+}

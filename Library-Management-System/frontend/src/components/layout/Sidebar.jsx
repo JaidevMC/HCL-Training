@@ -1,9 +1,16 @@
 
-function Sidebar({ activePage, setActivePage, role }) {
+import "./Sidebar.css";
+
+function Sidebar({ activePage, setActivePage, role, onLogout }) {
 
     const menuItems = {
         ADMIN: [
             { name: "Dashboard", icon: "▦" },
+            { name: "Books", label: "Book Catalogue", icon: "▤" },
+            { name: "Members", icon: "♙" },
+            { name: "Borrow", label: "Borrow & Return", icon: "↔" },
+            { name: "Reservations", icon: "📅" },
+            { name: "Fines", icon: "₹" },
             { name: "Reports", icon: "📊" },
         ],
 
@@ -19,10 +26,17 @@ function Sidebar({ activePage, setActivePage, role }) {
 
         STUDENT: [
             { name: "Dashboard", icon: "▦" },
+            { name: "Books", label: "Book Catalogue", icon: "▤" },
+            { name: "Borrow", label: "Borrow & Return", icon: "↔" },
+            { name: "Reservations", icon: "📅" },
+            { name: "Fines", icon: "₹" },
+            { name: "Reports", icon: "📊" },
         ],
 
         FACULTY: [
             { name: "Dashboard", icon: "▦" },
+            { name: "Books", label: "Book Catalogue", icon: "▤" },
+            { name: "Borrow", label: "Borrow & Return", icon: "↔" },
         ],
     };
 
@@ -71,6 +85,14 @@ function Sidebar({ activePage, setActivePage, role }) {
                         <p>{role || "Member"}</p>
                     </div>
                 </div>
+                <button
+                    className="logout-button"
+                    type="button"
+                    onClick={onLogout}
+                >
+                    <span>↪</span>
+                    Logout
+                </button>
             </div>
         </aside>
     );

@@ -1,5 +1,5 @@
-import "./Members.css";
-function MembersView({
+import { useEffect, useState } from "react";
+import "./Members.css";function MembersView({
     search,
     setSearch,
     loading,
@@ -14,6 +14,23 @@ function MembersView({
     handleSubmit,
     setShowForm
 }) {
+
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const recordsPerPage = 10;
+
+    const totalPages = Math.ceil(filteredMembers.length / recordsPerPage);
+
+    const startIndex = (currentPage - 1) * recordsPerPage;
+
+    const currentMembers = filteredMembers.slice(
+        startIndex,
+        startIndex + recordsPerPage
+    );
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [search]);
     return (
         <div className="members-page">
 
@@ -53,7 +70,7 @@ function MembersView({
 
                     <tbody>
                         {filteredMembers.length > 0 ? (
-                            filteredMembers.map((member) => (
+                            currentMembers.map((member) => (
                                 <tr key={member.id}>
                                     <td>{member.id}</td>
                                     <td>{member.name}</td>
@@ -79,6 +96,35 @@ function MembersView({
                             </tr>
                         )}
                     </tbody>
+                    <div className="pagination">
+
+                    <button
+                        onClick={() => setCurrentPage(currentPage - 1)}
+                        disabled={currentPage === 1}
+                    >
+                        Previous
+                    </button>
+
+                    <span>
+                        Page {currentPage} of {totalPages || 1}
+                    </span>
+
+                    <button
+                        onClick={() => setCurrentPage(currentPage + 1)}
+                        disabled={currentPage === totalPages || totalPages === 0}
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+                <p>
+                    Showing {filteredMembers.length === 0 ? 0 : startIndex + 1}
+                    {" - "}
+                    {Math.min(startIndex + recordsPerPage, filteredMembers.length)}
+                    {" of "}
+                    {filteredMembers.length} members
+                </p>
                 </table>
             )}
 

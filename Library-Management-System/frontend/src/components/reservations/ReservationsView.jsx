@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 function ReservationsView({
     reservations,
     books,
@@ -12,6 +12,19 @@ function ReservationsView({
     message,
     loading
 }) {
+
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const recordsPerPage = 10;
+
+    const totalPages = Math.ceil(reservations.length / recordsPerPage);
+
+    const startIndex = (currentPage - 1) * recordsPerPage;
+
+    const currentReservations = reservations.slice(
+        startIndex,
+        startIndex + recordsPerPage
+    );
     return (
         <div className="reservations-page">
 
@@ -88,7 +101,7 @@ function ReservationsView({
                                 <td colSpan="6">No reservations found</td>
                             </tr>
                         ) : (
-                            reservations.map((reservation) => (
+                            currentReservations.map((reservation) => (
                                 <tr key={reservation.id}>
                                     <td>{reservation.id}</td>
                                     <td>{reservation.book?.title}</td>
@@ -119,6 +132,35 @@ function ReservationsView({
                         )}
                     </tbody>
                 </table>
+                <div className="pagination">
+
+                <button
+                    onClick={() => setCurrentPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                >
+                    Previous
+                </button>
+
+                <span>
+                    Page {currentPage} of {totalPages || 1}
+                </span>
+
+                <button
+                    onClick={() => setCurrentPage(currentPage + 1)}
+                    disabled={currentPage === totalPages || totalPages === 0}
+                >
+                    Next
+                </button>
+
+            </div>
+
+            <p>
+                Showing {reservations.length === 0 ? 0 : startIndex + 1}
+                {" - "}
+                {Math.min(startIndex + recordsPerPage, reservations.length)}
+                {" of "}
+                {reservations.length} records
+            </p>
             </div>
 
         </div>

@@ -1,0 +1,132 @@
+
+.student-reservations {
+    padding: 24px;
+    width: 100%;
+    color: #272941;
+}
+
+.student-reservations h2 {
+    font-size: 24px;
+    margin-bottom: 24px;
+}
+
+.student-reservations h3 {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+/* Reservation Form */
+.reservation-form {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 28px;
+    border: 1px solid #e9eaf2;
+}
+
+.reservation-form select {
+    width: 280px;
+    padding: 11px 12px;
+    border: 1px solid #d9dce7;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-right: 12px;
+    outline: none;
+}
+
+.reservation-form select:focus {
+    border-color: #6366f1;
+}
+
+.reservation-form button {
+    padding: 11px 20px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.reservation-form button:hover {
+    background: #4338ca;
+}
+
+.reservation-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Reservation Message */
+.student-reservations > p {
+    margin: 12px 0;
+    color: #4f46e5;
+    font-size: 14px;
+}
+
+/* Reservation History */
+.reservation-list {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e9eaf2;
+    overflow-x: auto;
+}
+
+.reservation-list table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.reservation-list th,
+.reservation-list td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eceef4;
+    font-size: 14px;
+}
+
+.reservation-list th {
+    background: #f7f8fc;
+    color: #555970;
+    font-weight: 600;
+}
+
+.reservation-list td {
+    color: #44465c;
+}
+
+.reservation-list tbody tr:hover {
+    background: #fafaff;
+}
+
+.reservation-list button {
+    padding: 7px 14px;
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.reservation-list button:hover {
+    background: #fecaca;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .student-reservations {
+        padding: 14px;
+    }
+
+    .reservation-form select {
+        width: 100%;
+        margin-bottom: 12px;
+        margin-right: 0;
+    }
+
+    .reservation-form button {
+        width: 100%;
+    }
+}

@@ -1,8 +1,6 @@
 import {useMemo, useState } from "react";
 import "./App.css";
 import Sidebar from "./components/layout/Sidebar";
-import Topbar from "./components/layout/Topbar";
-import StatsCards from "./components/dashboards/StatsCards";
 import BookCatalogue from "./components/books/BookCatalogue";
 import BookFormModal from "./components/books/BookFormModal";
 import useBooks from "./hooks/useBooks";
@@ -17,6 +15,14 @@ import AdminDashboard from "./components/dashboards/AdminDashboard";
 import LibrarianDashboard from "./components/dashboards/LibrarianDashboard";
 import StudentDashboard from "./components/dashboards/StudentDashboard";
 import FacultyDashboard from "./components/dashboards/FacultyDashboard";
+
+import StudentBookCatalogue from "./components/books/StudentBookCatalogue";
+import StudentBorrowing from "./components/borrowings/studentBorrowing/StudentBorrowing";
+
+import StudentReservations from "./components/reservations/studentReservations/StudentReservations";
+import StudentFines from "./components/fines/studentFines/StudentFines";
+import MemberActivityReport from "./components/reports/studentReports/MemberActivityReport";
+import MyActivityReport from "./components/reports/studentReports/MyActivityReport";
 
 const emptyForm = {
   title: "",
@@ -53,6 +59,15 @@ function App() {
     setLoggedIn(true);
 };
 
+  const handleLogout = () => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("role");
+
+      setRole(null);
+      setLoggedIn(false);
+      setActivePage("Dashboard");
+      setMessage("");
+  };
 
   // Search and filter
   const filteredBooks = useMemo(() => {
@@ -184,12 +199,12 @@ if (!loggedIn) {
         activePage={activePage}
         setActivePage={setActivePage}
         role={role}
+        onLogout={handleLogout}
       />
 
       
 {/* Main Content */}
 <main className="main-content">
-  <Topbar />
 
   {/* Messages */}
   {message && (
@@ -239,7 +254,15 @@ if (!loggedIn) {
         )}
 
         {role === "STUDENT" && (
-            <StudentDashboard />
+            <StudentDashboard 
+            filteredBooks={filteredBooks}
+            search={search}
+            setSearch={setSearch}
+            categories={categories}
+            category={category}
+            setCategory={setCategory}
+            loading={loading}
+        />
         )}
 
         {role === "FACULTY" && (
@@ -249,58 +272,101 @@ if (!loggedIn) {
 )}
 
   {/* Book Catalogue Page */}
-  {activePage === "Books" && (
+{activePage === "Books" && (
     <>
-      <section className="page-heading">
-        <div>
-          <p className="eyebrow">BOOK MANAGEMENT</p>
-          <h1>Book Catalogue</h1>
-          <p className="subtitle">
-            Manage your library books.
-          </p>
-        </div>
+        {(role === "STUDENT" || role === "FACULTY") ? (
+            <StudentBookCatalogue
+                filteredBooks={filteredBooks}
+                search={search}
+                setSearch={setSearch}
+                categories={categories}
+                category={category}
+                setCategory={setCategory}
+                loading={loading}
+            />
+        ) : (
+            <>
+                <section className="page-heading">
+                    <div>
+                        <p className="eyebrow">BOOK MANAGEMENT</p>
+                        <h1>Book Catalogue</h1>
+                        <p className="subtitle">
+                            Manage your library books.
+                        </p>
+                    </div>
 
-        <button
-          className="primary-button"
-          type="button"
-          onClick={() => {
-            setEditingBookId(null);
-            setForm(emptyForm);
-            setShowForm(true);
-          }}
-        >
-          + Add Book
-        </button>
-      </section>
+                    <button
+                        className="primary-button"
+                        type="button"
+                        onClick={() => {
+                            setEditingBookId(null);
+                            setForm(emptyForm);
+                            setShowForm(true);
+                        }}
+                    >
+                        + Add Book
+                    </button>
+                </section>
 
-      <BookCatalogue
-        filteredBooks={filteredBooks}
-        categories={categories}
-        search={search}
-        setSearch={setSearch}
-        category={category}
-        setCategory={setCategory}
-        loading={loading}
-        deleteBook={deleteBook}
-        handleEdit={handleEdit}
-        books={books}
-      />
+                <BookCatalogue
+                    filteredBooks={filteredBooks}
+                    categories={categories}
+                    search={search}
+                    setSearch={setSearch}
+                    category={category}
+                    setCategory={setCategory}
+                    loading={loading}
+                    deleteBook={deleteBook}
+                    handleEdit={handleEdit}
+                    books={books}
+                />
+            </>
+        )}
     </>
-  )}
+)}
 
   {activePage === "Members" && <Members />}
 
-  {activePage === "Borrow" && <Borrowings />}
+  {/* Borrow & Return Page */}
+    {activePage === "Borrow" && (
+        <>
+            {(role === "STUDENT" || role === "FACULTY") ? (
+                <StudentBorrowing />
+            ) : role === "LIBRARIAN" ? (
+                <Borrowings />
+            ) : null}
+        </>
+    )}
 
-  {activePage === "Reservations" && <Reservations />}
+      {activePage === "Reservations" && (
+        role === "LIBRARIAN" ? (
+            <Reservations />
+        ) : (role === "STUDENT" || role === "FACULTY") ? (
+            <StudentReservations />
+        ) : null
+    )}
 
-  {activePage === "Fines" && <Fines />}
+  {activePage === "Fines" && (
+      role === "STUDENT" ? (
+          <StudentFines />
+      ) : (
+          <Fines />
+      )
+  )}  
 
-  {activePage === "Reports" && <Reports />}
+  {activePage === "Reports" && (
+    role === "STUDENT" ? (
+        <MyActivityReport />
+    ) : (
+        <>
+            <Reports />
+            <MemberActivityReport />
+        </>
+    )
+)}
 
   <footer className="footer">
     Library Management System
-    <span>React + Spring Boot + MySQL</span>
   </footer>
 </main>
 

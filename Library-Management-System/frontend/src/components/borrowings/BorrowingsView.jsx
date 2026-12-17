@@ -1,3 +1,4 @@
+import { useState } from "react";
 
 function BorrowingsView({
     borrowings,
@@ -13,6 +14,19 @@ function BorrowingsView({
     handleIssue,
     handleReturn
 }) {
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const recordsPerPage = 10;
+
+    const totalPages = Math.ceil(borrowings.length / recordsPerPage);
+
+    const startIndex = (currentPage - 1) * recordsPerPage;
+
+    const currentBorrowings = borrowings.slice(
+        startIndex,
+        startIndex + recordsPerPage
+    );
+
     return (
         <div className="borrowings-page">
 
@@ -99,14 +113,14 @@ function BorrowingsView({
                     <tbody>
                         {loading ? (
                             <tr>
-                                <td colSpan="7">Loading records...</td>
+                                <td colSpan="8">Loading records...</td>
                             </tr>
                         ) : borrowings.length === 0 ? (
                             <tr>
-                                <td colSpan="7">No borrowing records found</td>
+                                <td colSpan="8">No borrowing records found</td>
                             </tr>
                         ) : (
-                            borrowings.map((borrowing) => (
+                            currentBorrowings.map((borrowing) => (
                                 <tr key={borrowing.id}>
                                     <td>{borrowing.id}</td>
                                     <td>{borrowing.book?.title}</td>
@@ -143,8 +157,35 @@ function BorrowingsView({
                         )}
                     </tbody>
                 </table>
-            </div>
+                <div className="pagination">
 
+                    <button
+                        onClick={() => setCurrentPage(currentPage - 1)}
+                        disabled={currentPage === 1}
+                    >
+                        Previous
+                    </button>
+
+                    <span>
+                        Page {currentPage} of {totalPages || 1}
+                    </span>
+
+                    <button
+                        onClick={() => setCurrentPage(currentPage + 1)}
+                        disabled={currentPage === totalPages || totalPages === 0}
+                    >
+                        Next
+                    </button>
+
+                </div>
+                <p>
+                    Showing {borrowings.length === 0 ? 0 : startIndex + 1}
+                    {" - "}
+                    {Math.min(startIndex + recordsPerPage, borrowings.length)}
+                    {" of "}
+                    {borrowings.length} records
+                </p>
+            </div>
         </div>
     );
 }

@@ -10,6 +10,10 @@ import com.library.backend.Member;
 import com.library.backend.repository.BookRepository;
 import com.library.backend.repository.MemberRepository;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -124,6 +128,105 @@ public class BorrowingController {
         reservationService.fulfillReservation(bookId, memberId);
 
         return "Book issued successfully";
+    }
+
+    @PostMapping("/student/issue")
+    public String studentIssueBook(
+            @RequestParam Long bookId,
+            Authentication authentication) {
+
+        if (authentication == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please login first"
+            );
+        }
+
+        String email = authentication.getName();
+
+        Member member = memberRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Member record not found"
+                ));
+
+        return issueBook(bookId, member.getId());
+    }
+
+    @GetMapping("/student/my-borrowings")
+    public List<Borrowing> getMyBorrowings(
+            Authentication authentication) {
+
+        if (authentication == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please login first"
+            );
+        }
+
+        String email = authentication.getName();
+
+        Member member = memberRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Member record not found"
+                ));
+
+        return borrowingRepository.findByMember_Id(member.getId());
+    }
+
+
+    @PutMapping("/student/return/{id}")
+    public String studentReturnBook(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        if (authentication == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Please login first"
+            );
+        }
+
+        String email = authentication.getName();
+
+        Member member = memberRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Member record not found"
+                ));
+
+        Borrowing borrowing = borrowingRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Borrowing record not found"
+                ));
+
+        // Verify that this borrowing belongs to the logged-in member
+        if (!borrowing.getMember().getId().equals(member.getId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You cannot return another member's book"
+            );
+        }
+
+        if (borrowing.getStatus().equals("RETURNED")) {
+            return "Book already returned";
+        }
+
+        borrowing.setReturnDate(LocalDate.now());
+        borrowing.setStatus("RETURNED");
+
+        borrowingRepository.save(borrowing);
+
+        // Calculate fine if the book is returned late
+        fineService.calculateFine(borrowing);
+
+        // Make the next reservation available
+        Long bookId = borrowing.getBook().getId();
+        reservationService.makeNextReservationAvailable(bookId);
+
+        return "Book returned successfully";
     }
 
     @PutMapping("/return/{id}")

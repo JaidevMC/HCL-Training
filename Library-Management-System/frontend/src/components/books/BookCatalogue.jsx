@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import DeleteButton from "./DeleteButton";
-
+import "./BookCatalogue.css";
 
 function BookCatalogue({
     filteredBooks,
@@ -13,6 +14,24 @@ function BookCatalogue({
     handleEdit,
     books
 }) {
+
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const recordsPerPage = 10;
+
+    const totalPages = Math.ceil(filteredBooks.length / recordsPerPage);
+
+    const startIndex = (currentPage - 1) * recordsPerPage;
+
+    const currentBooks = filteredBooks.slice(
+        startIndex,
+        startIndex + recordsPerPage
+    );
+
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [search, category]);
+
     return (
         <section className="catalogue" id="catalogue">
 
@@ -78,7 +97,7 @@ function BookCatalogue({
                             </tr>
                         ) : (
                             <>
-                                {filteredBooks.map((book) => (
+                                {currentBooks.map((book) => (
                                     <tr key={book.id}>
                                         <td>
                                             <div className="book-details">
@@ -151,6 +170,35 @@ function BookCatalogue({
                 Showing {filteredBooks.length} of {books.length} books
                 <span>Connected to MySQL</span>
             </div>
+            <div className="pagination">
+
+            <button
+                onClick={() => setCurrentPage(currentPage - 1)}
+                disabled={currentPage === 1}
+            >
+                Previous
+            </button>
+
+            <span>
+                Page {currentPage} of {totalPages || 1}
+            </span>
+
+            <button
+                onClick={() => setCurrentPage(currentPage + 1)}
+                disabled={currentPage === totalPages || totalPages === 0}
+            >
+                Next
+            </button>
+
+        </div>
+
+        <p>
+            Showing {filteredBooks.length === 0 ? 0 : startIndex + 1}
+            {" - "}
+            {Math.min(startIndex + recordsPerPage, filteredBooks.length)}
+            {" of "}
+            {filteredBooks.length} books
+        </p>
 
         </section>
     );
