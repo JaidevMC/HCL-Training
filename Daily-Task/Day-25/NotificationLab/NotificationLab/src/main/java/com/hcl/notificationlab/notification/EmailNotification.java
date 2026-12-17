@@ -1,8 +1,6 @@
 
 package com.hcl.notificationlab.notification;
 
-import org.springframework.context.annotation.Primary;
-import org.springframework.stereotype.Component;
 
 public class EmailNotification implements NotificationSender {
 
