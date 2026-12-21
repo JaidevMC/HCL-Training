@@ -1,0 +1,7 @@
+{
+  "type": "about:blank",
+  "title": "Resource Not Found",
+  "status": 404,
+  "detail": "Book not found with ID: 999999",
+  "instance": "/api/books/999999"
+}
