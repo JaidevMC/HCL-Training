@@ -1,0 +1,7 @@
+{
+  "type": "about:blank",
+  "title": "Invalid Request",
+  "status": 400,
+  "detail": "The request body is malformed or has invalid values",
+  "instance": "/api/books"
+}

@@ -1,6 +1,7 @@
 package com.example.booksapi.service;
 
 import com.example.booksapi.dto.BookResponse;
+import com.example.booksapi.exception.ResourceNotFoundException;
 import com.example.booksapi.model.Author;
 
 import org.springframework.stereotype.Service;
@@ -37,7 +38,7 @@ public class AuthorService {
                 .filter(a -> a.id().equals(id))
                 .findFirst()
                 .orElseThrow(() ->
-                        new RuntimeException("Author not found with ID: " + id));
+                        new ResourceNotFoundException("Author", id));
 
         return bookService.getAllBooks().stream()
                 .filter(book -> book.author().equalsIgnoreCase(author.name()))

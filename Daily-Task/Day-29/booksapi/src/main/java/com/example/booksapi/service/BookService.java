@@ -4,6 +4,7 @@ package com.example.booksapi.service;
 import com.example.booksapi.dto.BookRequest;
 import com.example.booksapi.dto.BookResponse;
 import com.example.booksapi.dto.BookPatchRequest;
+import com.example.booksapi.exception.ResourceNotFoundException;
 
 import org.springframework.stereotype.Service;
 
@@ -29,7 +30,7 @@ public class BookService {
                 .filter(book -> book.id().equals(id))
                 .findFirst()
                 .orElseThrow(() ->
-                        new RuntimeException("Book not found with ID: " + id));
+                        new ResourceNotFoundException("Book", id));
     }
 
     // Create book
@@ -40,7 +41,8 @@ public class BookService {
                 request.title(),
                 request.author(),
                 request.category(),
-                request.quantity()
+                request.quantity(),
+                request.isbn()
         );
 
         books.add(book);
@@ -58,7 +60,8 @@ public class BookService {
                 request.title(),
                 request.author(),
                 request.category(),
-                request.quantity()
+                request.quantity(),
+                request.isbn()
         );
 
         books.set(books.indexOf(oldBook), updatedBook);
@@ -75,7 +78,8 @@ public class BookService {
                 request.title() != null ? request.title() : oldBook.title(),
                 request.author() != null ? request.author() : oldBook.author(),
                 request.category() != null ? request.category() : oldBook.category(),
-                request.quantity() != null ? request.quantity() : oldBook.quantity()
+                request.quantity() != null ? request.quantity() : oldBook.quantity(),
+                request.isbn() != null ? request.isbn() : oldBook.isbn()
         );
 
         books.set(books.indexOf(oldBook), updatedBook);

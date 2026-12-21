@@ -7,8 +7,11 @@ import com.example.booksapi.service.BookService;
 import com.example.booksapi.dto.BookPatchRequest;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -17,6 +20,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/books")
+@Validated
 public class BookController {
 
     private final BookService bookService;
@@ -40,7 +44,7 @@ public class BookController {
             "application/xml"
     })
     public ResponseEntity<BookResponse> getBookById(
-            @PathVariable Long id) {
+            @Positive(message = "Book ID must be positive") @PathVariable Long id) {
 
         return ResponseEntity.ok(bookService.getBookById(id));
     }
@@ -78,7 +82,7 @@ public class BookController {
     })
 
     public ResponseEntity<BookResponse> updateBook(
-            @PathVariable Long id,
+            @Positive(message = "Book ID must be positive") @PathVariable Long id,
             @Valid @RequestBody BookRequest request) {
 
         return ResponseEntity.ok(
@@ -92,8 +96,8 @@ public class BookController {
                     "application/xml"
             })
     public ResponseEntity<BookResponse> patchBook(
-            @PathVariable Long id,
-            @RequestBody BookPatchRequest request) {
+            @Positive(message = "Book ID must be positive") @PathVariable Long id,
+            @Valid @RequestBody BookPatchRequest request) {
 
         return ResponseEntity.ok(
                 bookService.patchBook(id, request));
@@ -102,7 +106,7 @@ public class BookController {
     // DELETE book
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteBook(
-            @PathVariable Long id) {
+            @Positive(message = "Book ID must be positive") @PathVariable Long id) {
 
         bookService.deleteBook(id);
 
@@ -112,6 +116,7 @@ public class BookController {
     // SEARCH books by category
     @GetMapping("/search")
     public ResponseEntity<List<BookResponse>> searchBooks(
+            @NotBlank(message = "Category is required")
             @RequestParam String category) {
 
         return ResponseEntity.ok(

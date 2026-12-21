@@ -1,0 +1,144 @@
+package com.example.booksapi.exception;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolationException;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.net.URI;
+import java.util.List;
+import java.util.Map;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    private static final Logger LOGGER =
+            LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ProblemDetail> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException exception,
+            HttpServletRequest request) {
+
+        List<Map<String, String>> fieldErrors = exception.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(error -> Map.of(
+                        "field", error.getField(),
+                        "message", error.getDefaultMessage()))
+                .toList();
+
+        ProblemDetail problem = validationProblem(
+                request,
+                "Please correct the invalid fields",
+                fieldErrors);
+        return ResponseEntity.badRequest().body(problem);
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ProblemDetail> handleConstraintViolation(
+            ConstraintViolationException exception,
+            HttpServletRequest request) {
+
+        List<Map<String, String>> fieldErrors = exception.getConstraintViolations()
+                .stream()
+                .map(violation -> Map.of(
+                        "field", violation.getPropertyPath().toString(),
+                        "message", violation.getMessage()))
+                .toList();
+
+        ProblemDetail problem = validationProblem(
+                request,
+                "Please correct the invalid request parameters",
+                fieldErrors);
+        return ResponseEntity.badRequest().body(problem);
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ProblemDetail> handleResourceNotFound(
+            ResourceNotFoundException exception,
+            HttpServletRequest request) {
+
+        ProblemDetail problem = problemDetail(
+                HttpStatus.NOT_FOUND,
+                "Resource Not Found",
+                exception.getMessage(),
+                request);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(problem);
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ProblemDetail> handleConflict(
+            ConflictException exception,
+            HttpServletRequest request) {
+
+        LOGGER.warn("Conflict while processing request: {}", exception.getMessage());
+        ProblemDetail problem = problemDetail(
+                HttpStatus.CONFLICT,
+                "Resource Conflict",
+                "The request conflicts with an existing resource",
+                request);
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problem);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ProblemDetail> handleUnreadableMessage(
+            HttpMessageNotReadableException exception,
+            HttpServletRequest request) {
+
+        ProblemDetail problem = problemDetail(
+                HttpStatus.BAD_REQUEST,
+                "Invalid Request",
+                "The request body is malformed or has invalid values",
+                request);
+        return ResponseEntity.badRequest().body(problem);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ProblemDetail> handleUnexpected(
+            Exception exception,
+            HttpServletRequest request) {
+
+        LOGGER.error("Unexpected server error", exception);
+        ProblemDetail problem = problemDetail(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "Internal Server Error",
+                "An unexpected error occurred",
+                request);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(problem);
+    }
+
+    private ProblemDetail validationProblem(
+            HttpServletRequest request,
+            String detail,
+            List<Map<String, String>> fieldErrors) {
+
+        ProblemDetail problem = problemDetail(
+                HttpStatus.BAD_REQUEST,
+                "Validation Failed",
+                detail,
+                request);
+        problem.setProperty("fieldErrors", fieldErrors);
+        return problem;
+    }
+
+    private ProblemDetail problemDetail(
+            HttpStatus status,
+            String title,
+            String detail,
+            HttpServletRequest request) {
+
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(status, detail);
+        problem.setTitle(title);
+        problem.setInstance(URI.create(request.getRequestURI()));
+        return problem;
+    }
+}
