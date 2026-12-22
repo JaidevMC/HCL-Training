@@ -1,0 +1,21 @@
+{
+  "type": "about:blank",
+  "title": "Validation Failed",
+  "status": 400,
+  "detail": "Please correct the invalid fields",
+  "instance": "/api/books",
+  "fieldErrors": [
+    {
+      "field": "title",
+      "message": "Title is required"
+    },
+    {
+      "field": "quantity",
+      "message": "Quantity must be greater than zero"
+    },
+    {
+      "field": "isbn",
+      "message": "ISBN must be a valid ISBN-10 or ISBN-13"
+    }
+  ]
+}
