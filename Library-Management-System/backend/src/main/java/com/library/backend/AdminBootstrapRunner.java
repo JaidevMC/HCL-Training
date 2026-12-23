@@ -25,6 +25,7 @@ public class AdminBootstrapRunner {
                         "BookNest Admin",
                         "admin@booknest.com",
                         encoder.encode("Admin@123"),
+                        "",
                         "ADMIN"
                 );
 

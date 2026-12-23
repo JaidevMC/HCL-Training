@@ -1,4 +1,4 @@
-import {useMemo, useState } from "react";
+import {useMemo, useState, useEffect } from "react";
 import "./App.css";
 import Sidebar from "./components/layout/Sidebar";
 import BookCatalogue from "./components/books/BookCatalogue";
@@ -23,6 +23,7 @@ import StudentReservations from "./components/reservations/studentReservations/S
 import StudentFines from "./components/fines/studentFines/StudentFines";
 import MemberActivityReport from "./components/reports/studentReports/MemberActivityReport";
 import MyActivityReport from "./components/reports/studentReports/MyActivityReport";
+import Profile from "./components/profile/Profile";
 
 const emptyForm = {
   title: "",
@@ -40,19 +41,31 @@ function App() {
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(emptyForm);
   const [message, setMessage] = useState("");
-  const {
-    books,
-    loading,
-    saving,
-    saveBook: saveBookAPI,
-    removeBook
-} = useBooks(setMessage);
+
   const [loggedIn, setLoggedIn] = useState(
       !!localStorage.getItem("token")
   );
   const [role, setRole] = useState(
     localStorage.getItem("role")
   );
+  
+  const {
+    books,
+    loading,
+    saving,
+    saveBook: saveBookAPI,
+    removeBook,
+    refreshBooks
+} = useBooks(setMessage, loggedIn);
+
+  useEffect(() => {
+    if (
+        activePage === "Books" &&
+        (role === "STUDENT" || role === "FACULTY")
+    ) {
+        refreshBooks();
+    }
+  }, [activePage, role]);
 
   const handleLogin = () => {
     setRole(localStorage.getItem("role"));
@@ -364,6 +377,8 @@ if (!loggedIn) {
         </>
     )
 )}
+
+    {activePage === "Profile" && <Profile />}
 
   <footer className="footer">
     Library Management System

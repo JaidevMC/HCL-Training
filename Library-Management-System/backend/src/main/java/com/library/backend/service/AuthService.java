@@ -8,20 +8,26 @@ import java.util.Optional;
 import com.library.backend.dto.LoginResponse;
 import com.library.backend.Member;
 import com.library.backend.repository.MemberRepository;
+import com.library.backend.dto.UserProfileResponse;
+import com.library.backend.dto.ProfileUpdateRequest;
+import com.library.backend.dto.ChangePasswordRequest;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Service
 public class AuthService {
 
     private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     private final JwtService jwtService;
     private final MemberRepository memberRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public AuthService(UserRepository userRepository,
-                       JwtService jwtService, MemberRepository memberRepository) {
+                       JwtService jwtService, MemberRepository memberRepository,
+                       PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.jwtService = jwtService;
         this.memberRepository = memberRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public String register(User user) {
@@ -50,7 +56,7 @@ public class AuthService {
         Member member = new Member(
                 user.getUsername(),
                 user.getEmail(),
-                "",
+                user.getPhone(),
                 user.getRole(),
                 java.time.LocalDate.now()
         );
@@ -110,11 +116,101 @@ public class AuthService {
                 username,
                 email,
                 passwordEncoder.encode(password),
+                "",
                 "LIBRARIAN"
         );
 
         userRepository.save(librarian);
 
         return "Librarian account created successfully!";
+    }
+
+    public UserProfileResponse getProfile(String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found"));
+
+        return new UserProfileResponse(
+                user.getUsername(),
+                user.getEmail(),
+                user.getPhone(),
+                user.getRole()
+        );
+    }
+
+
+    public UserProfileResponse updateProfile(
+            String currentEmail,
+            ProfileUpdateRequest request) {
+
+        User user = userRepository.findByEmail(currentEmail)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found"));
+
+        if (!currentEmail.equalsIgnoreCase(request.getEmail())
+                && userRepository.existsByEmail(request.getEmail())) {
+            throw new RuntimeException("Email already registered");
+        }
+
+        if (!user.getUsername().equalsIgnoreCase(request.getUsername())
+                && userRepository.existsByUsername(request.getUsername())) {
+            throw new RuntimeException("Username already taken");
+        }
+
+        user.setUsername(request.getUsername());
+        user.setEmail(request.getEmail());
+        user.setPhone(request.getPhone());
+
+        userRepository.save(user);
+
+        memberRepository.findByEmail(currentEmail).ifPresent(member -> {
+            member.setName(request.getUsername());
+            member.setEmail(request.getEmail());
+            member.setPhone(request.getPhone());
+            memberRepository.save(member);
+        });
+
+        return new UserProfileResponse(
+                user.getUsername(),
+                user.getEmail(),
+                user.getPhone(),
+                user.getRole()
+        );
+    }
+
+    public void changePassword(
+            String email,
+            ChangePasswordRequest request) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found"));
+
+        if (!passwordEncoder.matches(
+                request.getCurrentPassword(),
+                user.getPassword())) {
+
+            throw new RuntimeException("Current password is incorrect");
+        }
+
+        if (!request.getNewPassword().equals(
+                request.getConfirmPassword())) {
+
+            throw new RuntimeException("New passwords do not match");
+        }
+
+        if (passwordEncoder.matches(
+                request.getNewPassword(),
+                user.getPassword())) {
+
+            throw new RuntimeException(
+                    "New password must be different from current password");
+        }
+
+        user.setPassword(
+                passwordEncoder.encode(request.getNewPassword()));
+
+        userRepository.save(user);
     }
 }

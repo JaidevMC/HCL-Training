@@ -52,10 +52,11 @@ function StudentBookCatalogue({
                             <p>ISBN: {book.isbn}</p>
 
                             <p>
-                                Availability:{" "}
-                                {book.quantity > 0
-                                    ? `${book.quantity} copies available`
+                                <span className={book.availableCopies > 0 ? "available-text" : "unavailable-text"}>
+                                    {book.availableCopies > 0
+                                    ? `${book.availableCopies} copies available`
                                     : "Currently unavailable"}
+                                </span>
                             </p>
                         </div>
                     ))}

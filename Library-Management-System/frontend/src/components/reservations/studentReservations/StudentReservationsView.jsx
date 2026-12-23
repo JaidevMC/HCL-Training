@@ -76,7 +76,11 @@ function StudentReservationsView({
 
                                     <td>{reservation.reservationDate}</td>
 
-                                    <td>{reservation.status}</td>
+                                    <td>
+                                        <span className={`reservation-status ${reservation.status.toLowerCase()}`}>
+                                            {reservation.status}
+                                        </span>
+                                    </td>
 
                                     <td>
                                         {reservation.status !== "CANCELLED" &&

@@ -111,7 +111,11 @@ function ReservationsView({
                                             reservation.member?.id}
                                     </td>
                                     <td>{reservation.reservationDate}</td>
-                                    <td>{reservation.status}</td>
+                                    <td>
+                                        <span className={`reservation-status ${reservation.status.toLowerCase()}`}>
+                                            {reservation.status}
+                                        </span>
+                                    </td>
                                     <td>
                                         {["PENDING", "AVAILABLE"].includes(
                                             reservation.status

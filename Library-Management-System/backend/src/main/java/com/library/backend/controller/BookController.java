@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
-
+import com.library.backend.repository.BorrowingRepository;
 
 import java.util.List;
 
@@ -22,16 +22,32 @@ import java.util.List;
 public class BookController {
 
     private final BookRepository bookRepository;
+    private final BorrowingRepository borrowingRepository;;
 
-    public BookController(BookRepository bookRepository) {
+    public BookController(BookRepository bookRepository, BorrowingRepository borrowingRepository) {
 
         this.bookRepository = bookRepository;
+        this.borrowingRepository = borrowingRepository;
     }
 
     // Get all books
     @GetMapping
     public List<Book> getAllBooks() {
-        return bookRepository.findAll();
+
+        List<Book> books = bookRepository.findAll();
+
+        for (Book book : books) {
+            long borrowedCount =
+                    borrowingRepository.countByBook_IdAndStatus(
+                            book.getId(), "BORROWED");
+
+            int availableCopies =
+                    book.getQuantity() - (int) borrowedCount;
+
+            book.setAvailableCopies(availableCopies);
+        }
+
+        return books;
     }
 
     // Add a new book

@@ -99,31 +99,31 @@ function StudentBorrowingView({
                                         <td>{borrowing.dueDate}</td>
                                         <td>{borrowing.returnDate || "-"}</td>
                                         <td>
-    <span
-        className={`status-badge ${
-            borrowing.status === "BORROWED" &&
-            borrowing.dueDate < new Date().toISOString().split("T")[0]
-                ? "overdue"
-                : borrowing.status.toLowerCase()
-        }`}
-    >
-        {borrowing.status === "BORROWED" &&
-        borrowing.dueDate < new Date().toISOString().split("T")[0]
-            ? "OVERDUE"
-            : borrowing.status}
-    </span>
-</td>
-                                        <td>
-    {borrowing.status === "BORROWED" ? (
-        <button onClick={() => handleReturn(borrowing.id)}>
-            Return Book
-        </button>
-    ) : (
-        <span className="status-badge completed">
-            Completed
-        </span>
-    )}
-</td>
+                                        <span
+                                            className={`status-badge ${
+                                                borrowing.status === "BORROWED" &&
+                                                borrowing.dueDate < new Date().toISOString().split("T")[0]
+                                                    ? "overdue"
+                                                    : borrowing.status.toLowerCase()
+                                            }`}
+                                        >
+                                            {borrowing.status === "BORROWED" &&
+                                            borrowing.dueDate < new Date().toISOString().split("T")[0]
+                                                ? "OVERDUE"
+                                                : borrowing.status}
+                                        </span>
+                                        </td>
+                                                                            <td>
+                                        {borrowing.status === "BORROWED" ? (
+                                            <button onClick={() => handleReturn(borrowing.id)}>
+                                                Return Book
+                                            </button>
+                                        ) : (
+                                            <span className="status-badge completed">
+                                                Completed
+                                            </span>
+                                        )}
+                                    </td>
                                     </tr>
                                 ))
                             )}

@@ -8,13 +8,30 @@ import {
     deleteBook as deleteBookAPI
 } from "../services/bookService";
 
-function useBooks(setMessage) {
+function useBooks(setMessage, loggedIn) {
     const [books, setBooks] = useState([]);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
 
-    // Fetch books when the application loads
+    async function refreshBooks() {
+        try {
+            const data = await getBooks();
+            setBooks(data);
+        } catch (error) {
+            console.error(error);
+            setMessage("Unable to load books from backend.");
+        }
+    }
+
+    // Fetch books when the user logs in
     useEffect(() => {
+    const token = localStorage.getItem("token");
+
+        if (!token) {
+            setLoading(false);
+            return;
+        }
+
         async function fetchBooks() {
             try {
                 const data = await getBooks();
@@ -24,11 +41,11 @@ function useBooks(setMessage) {
                 setMessage("Unable to load books from backend.");
             } finally {
                 setLoading(false);
+            }   
             }
-        }
 
         fetchBooks();
-    }, []);
+    }, [loggedIn]);
 
     // Add or update a book
     async function saveBook(book, editingBookId) {
@@ -84,7 +101,8 @@ function useBooks(setMessage) {
         loading,
         saving,
         saveBook,
-        removeBook
+        removeBook,
+        refreshBooks
     };
 }
 

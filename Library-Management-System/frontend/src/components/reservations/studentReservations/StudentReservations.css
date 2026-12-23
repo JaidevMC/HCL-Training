@@ -114,6 +114,37 @@
     background: #fecaca;
 }
 
+/* Reservation Status Badges */
+    .reservation-status {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .reservation-status.pending {
+        background: #fff3d9;
+        color: #a16207;
+    }
+
+    .reservation-status.available {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .reservation-status.fulfilled {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .reservation-status.cancelled {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
 /* Responsive */
 @media (max-width: 768px) {
     .student-reservations {

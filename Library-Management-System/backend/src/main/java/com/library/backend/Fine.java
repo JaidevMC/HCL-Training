@@ -15,6 +15,7 @@ public class Fine {
 
     @ManyToOne
     private Member member;
+    private String memberName;
 
     private int lateDays;
 
@@ -28,11 +29,13 @@ public class Fine {
     }
 
     public Fine(Borrowing borrowing, Member member,
+                String memberName,
                 int lateDays, double amount,
                 String status, LocalDate fineDate) {
 
         this.borrowing = borrowing;
         this.member = member;
+        this.memberName = memberName;
         this.lateDays = lateDays;
         this.amount = amount;
         this.status = status;
@@ -50,6 +53,8 @@ public class Fine {
     public Member getMember() {
         return member;
     }
+
+    public String getMemberName() { return memberName; }
 
     public int getLateDays() {
         return lateDays;

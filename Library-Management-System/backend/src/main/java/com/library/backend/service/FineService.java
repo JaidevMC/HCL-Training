@@ -53,6 +53,7 @@ public class FineService {
         Fine fine = new Fine(
                 borrowing,
                 borrowing.getMember(),
+                borrowing.getMember().getName(),
                 (int) lateDays,
                 amount,
                 "PENDING",

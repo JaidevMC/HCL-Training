@@ -21,6 +21,7 @@ function FinesView({ fines, loading, message, handlePayFine }) {
                         <tr>
                             <th>Fine ID</th>
                             <th>Book</th>
+                            <th>Member ID</th>
                             <th>Member</th>
                             <th>Member Type</th>
                             <th>Late Days</th>
@@ -45,12 +46,17 @@ function FinesView({ fines, loading, message, handlePayFine }) {
                                 <tr key={fine.id}>
                                     <td>{fine.id}</td>
                                     <td>{fine.borrowing?.book?.title || "-"}</td>
+                                    <td>{fine.member?.id || "-"}</td>
                                     <td>{fine.member?.name || "-"}</td>
                                     <td>{fine.member?.membershipType || "-"}</td>
                                     <td>{fine.lateDays}</td>
                                     <td>₹{fine.amount}</td>
                                     <td>{fine.fineDate}</td>
-                                    <td>{fine.status}</td>
+                                    <td>
+                                        <span className={`fine-status ${fine.status.toLowerCase()}`}>
+                                            {fine.status}
+                                        </span>
+                                    </td>
                                     <td>
                                         {fine.status === "PENDING" ? (
                                             <button

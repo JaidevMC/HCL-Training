@@ -145,3 +145,13 @@
         grid-template-columns: 1fr;
     }
 }
+
+lable-text {
+    color: #047857;
+    font-weight: 700;
+}
+
+.unavailable-text {
+    color: #dc2626 !important;
+    font-weight: 700;
+}

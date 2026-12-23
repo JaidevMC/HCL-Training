@@ -79,3 +79,22 @@
     color: #3949ab;
     border-radius: 6px;
 }
+
+/* Fine Status */
+.fine-status {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fine-status.paid {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.fine-status.pending {
+    background: #fff3cd;
+    color: #a16207;
+}

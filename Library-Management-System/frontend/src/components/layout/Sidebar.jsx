@@ -12,6 +12,7 @@ function Sidebar({ activePage, setActivePage, role, onLogout }) {
             { name: "Reservations", icon: "📅" },
             { name: "Fines", icon: "₹" },
             { name: "Reports", icon: "📊" },
+            { name: "Profile", icon: "♙" },
         ],
 
         LIBRARIAN: [
@@ -22,6 +23,7 @@ function Sidebar({ activePage, setActivePage, role, onLogout }) {
             { name: "Reservations", icon: "📅" },
             { name: "Fines", icon: "₹" },
             { name: "Reports", icon: "📊" },
+            { name: "Profile", icon: "♙" },
         ],
 
         STUDENT: [
@@ -31,12 +33,17 @@ function Sidebar({ activePage, setActivePage, role, onLogout }) {
             { name: "Reservations", icon: "📅" },
             { name: "Fines", icon: "₹" },
             { name: "Reports", icon: "📊" },
+            { name: "Profile", icon: "♙" },
         ],
 
         FACULTY: [
             { name: "Dashboard", icon: "▦" },
             { name: "Books", label: "Book Catalogue", icon: "▤" },
             { name: "Borrow", label: "Borrow & Return", icon: "↔" },
+            { name: "Reservations", icon: "📅" },
+            { name: "Fines", icon: "₹" },
+            { name: "Reports", icon: "📊" },
+            { name: "Profile", icon: "♙" },
         ],
     };
 
